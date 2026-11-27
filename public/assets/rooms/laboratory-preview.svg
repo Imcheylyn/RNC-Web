@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#382c26"/><stop offset="1" stop-color="#66503b"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#d4c29b"/><stop offset="1" stop-color="#776d54"/></linearGradient>
+  <pattern id="tiles" width="140" height="52" patternUnits="userSpaceOnUse"><rect width="140" height="52" fill="#877052"/><path d="M0 0H140V52H0Z" fill="none" stroke="#b2966b" stroke-width="2"/></pattern>
+  <g id="window"><path d="M0 370V120a90 90 0 0 1 180 0v250Z" fill="url(#glass)" stroke="#2d231e" stroke-width="15"/><path d="M90 30V370M0 150H180M0 255H180" fill="none" stroke="#594532" stroke-width="10"/></g>
+  <g id="cabinet"><rect width="270" height="335" fill="#3b3027" stroke="#ac8352" stroke-width="5"/><path d="M0 115H270M0 225H270M135 0V335" stroke="#94764f" stroke-width="5"/><g fill="#a48b5e"><rect x="24" y="35" width="30" height="72"/><rect x="68" y="55" width="36" height="52"/><rect x="155" y="27" width="35" height="80"/><rect x="208" y="49" width="28" height="58"/><rect x="32" y="150" width="65" height="65"/><rect x="164" y="151" width="66" height="64"/></g></g>
+  <g id="bench"><path d="M0 75H410V165H0Z" fill="#614a33" stroke="#b39362" stroke-width="6"/><path d="M15 165V215M395 165V215" stroke="#392d24" stroke-width="15"/><path d="M28 65V30H62V65Q85 89 45 91Q7 89 28 65M112 65V5H132V65Q168 91 122 91Q76 91 112 65" fill="#c2aa71" stroke="#5f5440" stroke-width="4"/><path d="M310 75V15H358V75M325 15V0" fill="#8e9b87" stroke="#3b3c32" stroke-width="7"/></g>
+ </defs>
+ <rect width="1672" height="941" fill="url(#wall)"/>
+ <path d="M0 125H1672M0 635H1672" stroke="#a77b47" stroke-width="12"/>
+ <use href="#window" x="355" y="140"/><use href="#window" x="1130" y="140"/>
+ <use href="#cabinet" x="48" y="272"/><use href="#cabinet" x="1350" y="272"/>
+ <rect x="654" y="265" width="367" height="216" fill="#303a31" stroke="#b08c58" stroke-width="12"/>
+ <g fill="none" stroke="#a9a384" stroke-width="3" opacity=".65"><ellipse cx="837" cy="367" rx="96" ry="35" transform="rotate(30 837 367)"/><ellipse cx="837" cy="367" rx="96" ry="35" transform="rotate(-30 837 367)"/><circle cx="837" cy="367" r="11"/></g>
+ <use href="#bench" x="169" y="421"/><use href="#bench" x="1075" y="421"/>
+ <path d="M80 0V140M835 0V155M1580 0V140" stroke="#c99b55" stroke-width="5"/>
+ <g fill="#edca83" stroke="#9b713b" stroke-width="5"><path d="M45 140H115L105 190H55Z"/><path d="M800 155H870L860 205H810Z"/><path d="M1545 140H1615L1605 190H1555Z"/></g>
+ <rect y="658" width="1672" height="130" fill="url(#tiles)"/>
+ <path d="M0 790H1672" stroke="#d0a465" stroke-width="10"/>
+ <rect y="799" width="1672" height="142" fill="#382a23"/>
+ <path d="M0 830H1672M0 915H1672" stroke="#8a633e" stroke-width="5"/>
+</svg>

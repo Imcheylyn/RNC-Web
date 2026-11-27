@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+ <defs>
+  <path id="glass" d="M0 358V66C0 29 28 0 63 0s63 29 63 66v292Z"/>
+  <g id="pane-mask">
+   <use href="#glass" fill="white"/>
+   <path d="M0 68H126M0 116H126M0 162H126M0 210H126M0 260H126M0 308H126M22 68V358M44 68V358M83 68V358M105 68V358M63 0V48M17 18L46 47M109 18L80 47" fill="none" stroke="black" stroke-width="5"/>
+   <path d="M43 68a20 20 0 0 1 40 0" fill="none" stroke="black" stroke-width="5"/>
+  </g>
+  <mask id="windows" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+   <use href="#pane-mask" x="236" y="166"/><use href="#pane-mask" x="658" y="166"/><use href="#pane-mask" x="1307" y="166"/>
+  </mask>
+ </defs>
+ <!-- A translucent multiply tint preserves the painted view and window frames. -->
+ <rect width="1672" height="941" fill="#45455b" mask="url(#windows)"/>
+</svg>

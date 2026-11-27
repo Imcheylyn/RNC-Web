@@ -1,0 +1,25 @@
+{
+  "mode": "built-in image_gen",
+  "asset": "public/assets/rooms/research-platform-v2.png",
+  "canvas": {
+    "width": 2172,
+    "height": 724
+  },
+  "original": "public/assets/rooms/research-atrium.webp",
+  "platformReference": "public/assets/rooms/library.png",
+  "prompts": [
+    "Use case: precise-object-edit.\nAsset type: finished pixel-art background for a side-view community room game.\nImage 1 is the EDIT TARGET: the modern Research Atrium. Image 2 is a COMPOSITION AND PLATFORM REFERENCE ONLY: the existing Library room.\n\nEdit the Research Atrium so it belongs to the same game as the Library. Output one complete, opaque landscape scene, approximately 16:9 (ideally 1672 x 941). Match the Library's front-on, nearly orthographic camera, floor height and cutaway raised platform geometry. The walking floor starts at about 70% of image height and its straight, uninterrupted front lip is at about 84%. Below that lip, show the vertical FRONT FACE of a solid raised platform down to 98% of image height. Make this platform front dark charcoal/sage metal panels with restrained aged brass edging, designed for the Research room. Keep a shallow, open walking strip from 72% to 83% height, extending across the full width. Reduce the original deep foreground perspective to this shallow side-view stage. Remove the original foreground safety rail and foreground plants that block that strip. No stairs, no ramps, no floating islands, no extra railing across the walking strip.\n\nPreserve the Research Atrium's identity and key details: glass atrium and upper galleries, large white perforated dome in the middle distance, left botanical glass cylinder, lab workbenches with microscope and glassware, right curved glass office and monitor desk with noticeboard, hanging vines, sage banners, circular ceiling lamps, original R&D / RESEARCH WING signage, small existing research robots. Keep their broad left/center/right arrangement. Stage furniture should rest near the back of the walking floor at approximately 70–74% height. Fit the whole architecture and ceiling naturally into the taller composition. Do not paste Library furniture into this room.\n\nMatch the Library's crisp richly detailed pixel-art rendering and warm amber light, while retaining the Research room's gray, sage green, cream and brass material palette. Keep readable material texture and warm floor reflections, without fog or bloom. The scene should look like a sibling map, not a photograph or a 3D render.\nDo not add people, chibi, UI, borders around the whole image, watermarks, or new signs. Change the camera/floor/platform as requested, preserve the Research design and recognizability.",
+    "Use case: precise-object-edit / horizontal outpainting for a game background.\nEdit target: the supplied completed Research room with its raised metal platform.\nExtend this EXACT scene horizontally to a 3:1 panoramic canvas, ideally 2823 pixels wide by 941 pixels high. Keep the height unchanged. Preserve the entire current 1672 x 941 composition centered, with approximately 575 additional pixels on each side. Do not crop the top, walking floor or front of the platform. Do not stretch the center scene.\nThe horizontal floor boundaries must stay at the same heights throughout: furniture feet near y=650-700, open walking floor down to y=790, continuous straight brass platform lip at y=795, and dark sage metal front fascia with brass panels down to y=920.\nContinue the same research atrium architecture, warm laboratory atmosphere, ceiling, reflective walking floor and raised metal platform seamlessly into the new left and right margins. Keep the added margins visually quiet with more of the existing lab architecture and cabinetry; do not add people, extra robots, extra dominant landmarks, new signs or foreground railings. Preserve the original central dome, botanical tank, existing robots, left benches, right office, sage banners, R&D signage and all existing furniture.\nMaintain the exact same crisp pixel-art style, warm amber highlights, gray/sage/brass palette and front-on stage perspective. Single opaque finished panoramic image. The only change is extending the canvas left and right to 3:1."
+  ],
+  "walkingFloor": {
+    "back": 0.705,
+    "front": 0.826
+  },
+  "platformTop": 0.84,
+  "note": "New version; the supplied Research Atrium and Library assets are preserved.",
+  "platformRendering": {
+    "sourceTop": 0.856353591160221,
+    "targetTop": 0.84,
+    "registration": "Keep the scene artwork intact. Place its front fascia at the shared 84% room height; only the vertical fascia is fitted to the shared platform band."
+  }
+}

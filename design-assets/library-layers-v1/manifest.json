@@ -1,0 +1,57 @@
+{
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "status": "draft assets for map scene review",
+  "layers": [
+    {
+      "file": "01-background.png",
+      "width": 1671,
+      "height": 941,
+      "bytes": 1846118,
+      "sha256": "f1606b5131fd16c4b2b3c594d8180f22cae559259f9aef2703f17b3adf14bcca"
+    },
+    {
+      "file": "02-shelves.png",
+      "width": 1671,
+      "height": 941,
+      "bytes": 899041,
+      "sha256": "eb2abe70e0645e147818d6594c8777838cfd18bfad1db78b2fe447d569610660"
+    },
+    {
+      "file": "03-ground.png",
+      "width": 1671,
+      "height": 941,
+      "bytes": 528666,
+      "sha256": "60f53424ce31ee86098927776deecd2bdb2fba57d63cf74a1c6a775310a65b97"
+    },
+    {
+      "file": "04-furniture.png",
+      "width": 1670,
+      "height": 941,
+      "bytes": 382210,
+      "sha256": "f78c77c05e41373fde754ebbe9432e73d52570f61d6e37b62638264e9558fb71"
+    },
+    {
+      "file": "05-foreground.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 416354,
+      "sha256": "56d22ce14640e80f38a5d997fac217409cc507b835a637012c0ef708d39d7384"
+    }
+  ],
+  "renderOrder": [
+    "01-background.png",
+    "02-shelves.png",
+    "03-ground.png",
+    "04-furniture.png",
+    "wardrobe Chibi sprites",
+    "05-foreground.png"
+  ],
+  "registration": "Full-canvas layers share origin (0,0). Render width:100%;height:100% in a 1672:941 frame; native export widths differ by up to 2 px. Do not trim transparent padding.",
+  "notes": [
+    "Occluded areas were reconstructed with ImageGen.",
+    "Define walking areas, per-object depth and collision separately before integrating the map."
+  ]
+}
