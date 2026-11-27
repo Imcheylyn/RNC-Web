@@ -200,3 +200,20 @@ test("room panoramas retain their own furniture and platform coordinates when cy
     assert.equal(scene.navigation,null,"returning to the Library restores its original navigation defaults");
   } finally { scene.selectRoom("library"); }
 });
+
+
+test("one protected refresh primes all three rooms without nesting the full snapshot in tab storage",async()=>{
+  let calls=0,time=1000;
+  const values=new Map(),storage={getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};
+  const make=id=>({room:{id},period:4,characters:[],cacheForMs:30_000,refreshAfterMs:30_000});
+  const snapshot={period:4,cacheForMs:30_000,rooms:Object.fromEntries(["library","laboratory","infirmary"].map(id=>[id,make(id)]))};
+  const api=loader.createRoomLoader(async()=>{calls++;return {ok:true,async json(){return {...make("library"),roomSnapshot:snapshot};}};},
+    {userId:"member",storage,now:()=>time});
+  const first=await api.load("library");
+  assert.equal(first.roomSnapshot,undefined);
+  await api.load("laboratory");await api.load("infirmary");
+  assert.equal(calls,1);
+  assert.equal(values.size,3);
+  for(const record of values.values())assert.equal(JSON.parse(record).data.roomSnapshot,undefined);
+  time+=30_001;await api.load("library");assert.equal(calls,2,"expiry still refreshes through the authenticated API");
+});

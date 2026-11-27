@@ -14,7 +14,7 @@ function storage() {
   const values=new Map();
   return {getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value)};
 }
-function setup(iso="2026-11-25T15:00:00Z",saved=storage()) {
+function setup(iso="2026-11-25T15:00:00Z",saved=storage(),prepare=null) {
   let date=new Date(iso),next=0;
   const timers=new Map(),frames=new Map(),classes=new Set(),properties=new Map();
   const doc=Object.assign(emitter(),{hidden:false});
@@ -29,7 +29,7 @@ function setup(iso="2026-11-25T15:00:00Z",saved=storage()) {
     setTimeout(fn,delay){const id=++next;timers.set(id,{fn,delay});return id;},clearTimeout:id=>timers.delete(id),
     requestAnimationFrame(fn){const id=++next;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),
   });
-  const api=lighting.createLighting(world,win,{controls,storage:saved,now:()=>date});
+  const api=lighting.createLighting(world,win,{controls,storage:saved,now:()=>date,prepare});
   return {api,world,doc,win,controls,buttons,slider,status,timers,frames,classes,properties,
     time(iso){date=new Date(iso);},
     flush(){const callbacks=[...frames.values()];frames.clear();callbacks.forEach(fn=>fn());},
@@ -106,4 +106,30 @@ test("the three slider positions select day, automatic Bangkok time and night an
   assert.equal(s.world.dataset.lightingMode,"auto");assert.equal(s.world.dataset.lighting,"day");assert.equal(s.timers.size,1);
   s.buttons[2].emit("click");assert.equal(s.slider.value,"2");
   s.api.destroy();s.slider.value="0";s.slider.emit("input");assert.equal(s.world.dataset.lightingMode,"night");
+});
+
+
+test("night changes wait for artwork and cannot override a newer daylight or room selection",async()=>{
+  let resolve;
+  const pending=new Promise(done=>{resolve=done;});
+  const s=setup("2026-11-25T05:00:00Z",storage(),({level,room})=>level>0&&room==="library"?pending:null);
+  assert.equal(s.properties.get("--room-night"),"0");
+  s.api.setMode("night");
+  assert.equal(s.api.getLevel(),1);
+  assert.equal(s.properties.get("--room-night"),"0","retain daylight while night artwork loads");
+  s.api.setMode("day");resolve();await pending;await Promise.resolve();
+  assert.equal(s.properties.get("--room-night"),"0","late artwork never restores a cancelled night choice");
+  s.api.setMode("night");s.api.setRoom("laboratory");await Promise.resolve();
+  assert.equal(s.world.dataset.lighting,"night");
+  assert.equal(s.timers.size,0,"manual changes add no polling");
+});
+
+test("night artwork failure keeps the painted scene and permits an explicit retry",async()=>{
+  let fail=true;
+  const s=setup("2026-11-25T05:00:00Z",storage(),({level})=>level>0?(fail?Promise.reject(new Error("offline")):Promise.resolve()):null);
+  s.api.setMode("night");await Promise.resolve();
+  assert.equal(s.properties.get("--room-night"),"0");
+  assert.match(s.status.textContent,/กรุณาเลือกอีกครั้ง/);
+  fail=false;s.api.setMode("night");await Promise.resolve();
+  assert.equal(s.properties.get("--room-night"),"1");
 });

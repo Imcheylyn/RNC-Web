@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import vm from "node:vm";
 import loader from "../public/community/rnc/library-loader.js";
+import sceneAssets from "../public/community/rnc/library-scene-assets.js";
 import preview from "../public/community/rnc/library-preview.js";
 import {createPlanner} from "../public/community/rnc/library-activities.js";
 
 // Execute the real page controller with a DOM/clock harness. Image src assignments
 // stand in for browser resource requests; moving an existing node must not assign src.
-async function page({ localPreview = false, backgroundTint = false, nightFloor = false } = {}) {
+async function page({ localPreview = false, backgroundTint = false, nightFloor = false, initialNight = 1 } = {}) {
   let time=1000,sequence=0,width=1500,height=500,requests=0;
   const timers=new Map(),frames=new Map(),observers=[],sources=[],robots=[];
   function emitter() {
@@ -95,14 +96,21 @@ async function page({ localPreview = false, backgroundTint = false, nightFloor =
   };
   const data=id=>({room:{id},period:Math.floor(time/1_800_000),cacheForMs:1_800_000,refreshAfterMs:1_800_000-time%1_800_000,
     characters:[{id,name:id,position:"Timekeeper",image:"/api/chibi/"+id,seed:37}]});
-  const win={...emitter(),RNCLibraryScene:scene,RNCLibraryMovement:movement,RNCRoomActivities:{createPlanner},
+  let nightLevel=initialNight, prepareNight;
+  const win={...emitter(),RNCRoomSceneAssets:sceneAssets,RNCLibraryScene:scene,RNCLibraryMovement:movement,RNCRoomActivities:{createPlanner},
     RNCRoomPreview:preview,
     RNCRoomLoader:{createRoomLoader:(fetcher,options)=>loader.createRoomLoader(fetcher,{...options,now:()=>time})},
     devicePixelRatio:1,matchMedia:()=>({...emitter(),matches:false}),
     __RNC_BOOTSTRAP__:{currentUser:{id:"member"},localRoomPreview:localPreview,roomSnapshot:{period:0,cacheForMs:1_800_000,rooms:Object.fromEntries(Object.keys(rooms).map(id=>[id,data(id)]))}},
-    fetch:async url=>{requests++;return {ok:true,async json(){return data(url.split("/").pop());}};},
+    fetch:async url=>{requests++;return {ok:true,async json(){return {
+      ...data(url.split("/").pop()),roomSnapshot:{period:Math.floor(time/1_800_000),cacheForMs:1_800_000-time%1_800_000,
+        rooms:Object.fromEntries(Object.keys(rooms).map(id=>[id,data(id)]))},
+    };}};},
     RNCRoomCamera:{createCamera:()=>({getOffset:()=>0,stop(){},center(){}})},
-    RNCLibraryLighting:{createLighting:()=>({setRoom(){}})},RNCLibraryLightMap:{render(){},renderWindows(svg){svg.dataset.backgroundTint="true";}},
+    RNCLibraryLighting:{createLighting:(_world,_win,options)=>{
+      prepareNight=options.prepare;
+      return {setRoom(id){prepareNight({level:nightLevel,room:id});},getLevel:()=>nightLevel};
+    }},RNCLibraryLightMap:{render(){},renderWindows(svg){svg.dataset.backgroundTint="true";}},
     RNCRoomFurniture:{decorate:()=>({place(){},sync(){}})},
     RNCResearchRobots:{mount(parent){
       const element=make("research-robots"),image=new Element("img");image.src="/assets/robot.webp";element.append(image);parent.append(element);
@@ -130,6 +138,7 @@ async function page({ localPreview = false, backgroundTint = false, nightFloor =
   }
   await flush();
   return {world,status,retry,sources,robots,previewExit:ids.libraryPreviewExit,requests:()=>requests,
+    async setNight(level){nightLevel=level;await prepareNight({level,room:scene.id});await flush();},
     residents:()=>world.querySelector(".library-residents").children,
     resident:()=>world.querySelector(".library-resident"),
     async next(){next.emit("click");await advance(201);},async previous(){previous.emit("click");await advance(201);},
@@ -234,8 +243,8 @@ test("reused room views still request a new protected roster at the assignment b
   assert.equal(h.requests(),1,"only the visible room refreshes at the period boundary");
   assert.equal(h.resident(),resident,"unchanged occupants keep their original image and walking state");
   assert.equal(h.sources.length,images);
-  await h.next();assert.equal(h.requests(),2,"an expired inactive roster refreshes when visited");
-  await h.previous();assert.equal(h.requests(),2,"a recently refreshed room does not fetch again");
+  await h.next();assert.equal(h.requests(),1,"the refresh already primed this room in the same response");
+  await h.previous();assert.equal(h.requests(),1,"all rooms reuse the same refreshed snapshot");
 });
 
 test("hidden tabs and rooms scrolled off screen postpone roster requests until visible",async()=>{
@@ -247,4 +256,23 @@ test("hidden tabs and rooms scrolled off screen postpone roster requests until v
     await h[visibility](visibility!=="hidden");
     assert.equal(h.requests(),1,"the next view refreshes the expired protected roster once");
   }
+});
+
+
+test("daytime infirmary never downloads night artwork until needed and reuses it across room changes",async()=>{
+  const h=await page({localPreview:true,nightFloor:true,initialNight:0});
+  const floor=h.world.querySelector(".library-night-floor");
+  assert.equal(h.sources.filter(src=>src.endsWith("floor-artificial.webp")).length,0);
+  assert.equal(floor.style.backgroundImage,undefined);
+  assert.equal(h.world.classList.contains("is-scene-loading"),false,"optional artwork cannot stall daylight residents");
+  await h.frame();await h.frame(1400);
+  assert.equal(h.resident().dataset.pose,"seated");
+  await h.setNight(1);
+  assert.equal(h.sources.filter(src=>src.endsWith("floor-artificial.webp")).length,1);
+  assert.match(floor.style.backgroundImage,/floor-artificial/);
+  await h.setNight(0);await h.setNight(1);
+  await h.previous();await h.next();
+  assert.equal(h.world.querySelector(".library-night-floor"),floor);
+  assert.equal(h.sources.filter(src=>src.endsWith("floor-artificial.webp")).length,1);
+  assert.equal(h.requests(),0);
 });

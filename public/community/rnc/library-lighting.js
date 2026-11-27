@@ -19,13 +19,13 @@
     if (minutes < 1050) return 0;
     return smooth((minutes - 1050) / 60);
   }
-  function createLighting(world, win, { controls, storage = null, now = () => new Date(), roomId = "library" } = {}) {
+  function createLighting(world, win, { controls, storage = null, now = () => new Date(), roomId = "library", prepare = null } = {}) {
     const doc = world.ownerDocument;
     const buttons = Array.from(controls.querySelectorAll("[data-lighting-mode]"));
     const status = controls.querySelector("[data-lighting-status]");
     const slider = controls.querySelector("[data-lighting-slider]");
     const listeners = [];
-    let mode = "auto", room = roomId, timer = 0, disposed = false, initialFrame = 0;
+    let mode = "auto", room = roomId, timer = 0, disposed = false, initialFrame = 0, revision = 0, requestedLevel = 0;
     try { const stored = storage?.getItem(STORAGE_KEY); if (modes.includes(stored)) mode = stored; } catch { /* Keep automatic lighting if storage is unavailable. */ }
     function on(node, type, handler) {
       node.addEventListener(type, handler);
@@ -38,9 +38,21 @@
       const level = mode === "auto" ? nightLevel(minutes) : mode === "night" ? 1 : 0;
       const phase = level === 0 ? "day" : level === 1 ? "night" : minutes < 720 ? "dawn" : "dusk";
       const phaseLabel = { day: "กลางวัน", night: "กลางคืน", dawn: "แสงยามเช้า", dusk: "แสงยามเย็น" }[phase];
-      world.style.setProperty("--room-night", String(Number(level.toFixed(4))));
-      world.dataset.lightingMode = mode;
-      world.dataset.lighting = phase;
+      const current = ++revision;
+      requestedLevel = level;
+      function paint() {
+        if (disposed || current !== revision) return;
+        world.style.setProperty("--room-night", String(Number(level.toFixed(4))));
+        world.dataset.lightingMode = mode;
+        world.dataset.lighting = phase;
+      }
+      // Keep the previous look until optional night artwork is loaded. A newer
+      // choice or room invalidates a pending paint, so fast toggles cannot flash.
+      const pending = prepare?.({ level, room });
+      if (pending) pending.then(paint, () => {
+        if (!disposed && current === revision) status.textContent = "โหลดภาพกลางคืนไม่สำเร็จ กรุณาเลือกอีกครั้ง";
+      });
+      else paint();
       const litRoom = room === "library" || room === "laboratory" || room === "infirmary";
       controls.hidden = !litRoom;
       for (const button of buttons) {
@@ -101,7 +113,7 @@
     initialFrame = win.requestAnimationFrame(() => {
       initialFrame = win.requestAnimationFrame(() => world.classList.remove("is-lighting-initial"));
     });
-    return { setMode, setRoom(id) { room = id; update(); }, destroy };
+    return { setMode, getLevel: () => requestedLevel, setRoom(id) { room = id; update(); }, destroy };
   }
   if (typeof module === "object" && module.exports) module.exports = { createLighting, bangkokMinutes, nightLevel, STORAGE_KEY };
   else window.RNCLibraryLighting = { createLighting };

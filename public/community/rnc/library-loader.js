@@ -60,8 +60,11 @@
         if (request !== version) return null;
         if (!response.ok) throw new Error(data.error || "เปิดห้องไม่สำเร็จ");
         if (!valid(data, room)) throw new Error("ข้อมูลห้องไม่ครบ กรุณาลองอีกครั้ง");
-        remember(room, data);
-        return data;
+        const { roomSnapshot, ...roomData } = data;
+        // Cache each compact roster once; never nest an entire snapshot in it.
+        if (roomSnapshot?.period === roomData.period) prime(roomSnapshot);
+        remember(room, roomData);
+        return roomData;
       } catch (error) {
         if (request !== version || error.name === "AbortError") return null;
         throw error;

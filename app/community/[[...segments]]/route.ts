@@ -8,6 +8,7 @@ import { listCommunityGallery } from "@/lib/community-gallery"
 import { prisma } from "@/lib/db"
 import { listCharacterThemeSongs } from "@/lib/community-collection"
 import { listCommunityRooms } from "@/lib/community-rooms"
+import roomAssetRevisions from "@/lib/community-room-assets.json"
 import {
   findCommunityCharacter,
   listCommunityCharacters,
@@ -124,6 +125,7 @@ export async function GET(request: NextRequest) {
     music?: unknown[]
     roomSnapshot?: Awaited<ReturnType<typeof listCommunityRooms>>
     localRoomPreview?: boolean
+    roomAssetRevisions?: Record<string, string>
   } = {
     currentUser: result.session ? { id: result.session.userId, name: result.session.name, isStaff: result.session.isStaff } : null,
     characters: [],
@@ -152,7 +154,10 @@ export async function GET(request: NextRequest) {
       const musicTask = filename === "music.html" ? listCharacterThemeSongs(result.session.userId) : Promise.resolve(undefined)
       const roomsTask = filename === "library.html" ? listCommunityRooms() : Promise.resolve(undefined)
       const [content, characters, editorData, music, roomSnapshot] = await Promise.all([
-        getCommunityContent(), charactersTask, editorTask, musicTask, roomsTask,
+        // Rooms have no announcement board, role editor or profile frames.
+        // Keep auth and room snapshots, without the four unused content reads.
+        filename === "library.html" ? Promise.resolve(null) : getCommunityContent(),
+        charactersTask, editorTask, musicTask, roomsTask,
       ])
       if (filename === "editor.html" && storedCharacter) {
         const character = characters[0]
@@ -166,6 +171,7 @@ export async function GET(request: NextRequest) {
       if (music) bootstrap.music = music
       if (roomSnapshot) {
         bootstrap.roomSnapshot = roomSnapshot
+        bootstrap.roomAssetRevisions = roomAssetRevisions
         // Opt-in visual testing only. The real snapshot and spawn policy are
         // untouched, and production never grants this capability.
         if (process.env.NODE_ENV === "development"
@@ -197,6 +203,15 @@ export async function GET(request: NextRequest) {
   html = html.replace("</body>", '<script src="/community/rnc/community-content.js?v=rooms-relocated-20261127-v1" defer></script>' + "\n</body>")
   if (filename !== "labuu-run.html") html = html.replace("</body>", '<script src="/community/rnc/site-cursor.js?v=site-cursor-recovery-20261116-v6" defer></script>' + "\n</body>")
   html = html.replace("</body>", '<script src="/community/rnc/frame-navigation.js?v=music-nav-20261107-v1" defer></script>' + "\n</body>")
+  if (filename === "library.html") {
+    // Content revisions automatically invalidate browser bytes after a deploy.
+    // Apply only to public scripts/styles, never personal HTML or API requests.
+    html = html.replace(/((?:src|href)=")(\/community\/rnc\/[^"?]+\.(?:js|css))(?:\?[^"]*)?"/g,
+      (match, attribute: string, path: string) => {
+        const revision = (roomAssetRevisions as Record<string, string>)[path]
+        return revision ? attribute + path + "?roomv=" + revision + '"' : match
+      })
+  }
   if (filename !== "connect.html") {
     const initialData = "<script>window.__RNC_BOOTSTRAP__ = " + safeJson(bootstrap) + ";</script>"
     html = html.replace("<head>", "<head>\n" + initialData)

@@ -68,7 +68,9 @@
   const camera=window.RNCRoomCamera.createCamera(viewport,window,offset=>residents.filter(resident=>resident.hovered).forEach(resident=>place(resident,offset)));
   let loadVersion = 0, sceneVersion = 0, changeTimer = 0;
   let propElements = [], sceneImages = [];
-  let nightShade = null;
+  let nightShade = null, nightArtwork = null;
+  const sceneAssets = window.RNCRoomSceneAssets;
+  const sceneAssetUrl = file => sceneAssets.assetUrl(scene.assetRoot + file);
   let robotActors = null;
   const robotStates = new Map();
   // At most the three visited rooms. Keep original DOM/images and planner claims
@@ -87,6 +89,7 @@
   try { lightingStorage = window.localStorage; } catch { /* Lighting works without persistent preferences. */ }
   const lighting = window.RNCLibraryLighting.createLighting(world, window, {
     controls: document.querySelector(".library-lighting-controls"), storage: lightingStorage, roomId: scene.id,
+    prepare: ({ level, room }) => level > 0 && nightArtwork?.room === room ? nightArtwork.load() : null,
   });
 
   function random(seed) {
@@ -506,7 +509,7 @@
     roomStates.set(scene.id, {
       nodes: [...world.childNodes], crowd, tooltips, propsContainer,
       residents, roomCharacters, activities, period, rosterReady, refreshAt,
-      propElements, sceneImages, nightShade, robotActors,
+      propElements, sceneImages, nightShade, nightArtwork, robotActors,
       width, height, renderStartedAt, firstMoveAt, pausedAt: performance.now(),
     });
   }
@@ -515,7 +518,7 @@
     if (!saved) return false;
     ++sceneVersion;
     ({ crowd, tooltips, propsContainer, residents, roomCharacters, activities,
-      period, rosterReady, refreshAt, propElements, sceneImages, nightShade,
+      period, rosterReady, refreshAt, propElements, sceneImages, nightShade, nightArtwork,
       robotActors, renderStartedAt, firstMoveAt } = saved);
     robotSceneId = scene.id;
     const pause = Math.max(0, performance.now() - saved.pausedAt);
@@ -563,6 +566,7 @@
     if(robotActors){robotStates.set(robotSceneId,robotActors.snapshot());robotActors.destroy();robotActors=null;}
     robotSceneId=scene.id;
     sceneReady = false; sceneFailed = false;
+    nightArtwork = null;
     configureRoom();
     world.classList.add("is-scene-loading");
     // Fit every source layer to the room's height. Repeat architecture across the
@@ -574,7 +578,7 @@
       let backgroundFloor = null;
       plane.className = "library-scene-layer " + className;
       if(scene.layerMasks[className]){plane.style.maskImage=scene.layerMasks[className];plane.style.maskSize="100% 100%";}
-      plane.style.backgroundImage = 'url("' + scene.assetRoot + file + '")';
+      plane.style.backgroundImage = 'url("' + sceneAssetUrl(file) + '")';
       if (scene.fit === "panorama") { plane.style.backgroundSize = "100% 100%"; plane.style.backgroundRepeat = "no-repeat"; }
       if (className === "library-wall") {
         plane.setAttribute("role", "img");
@@ -583,7 +587,8 @@
           const floor=document.createElement("div"),patch=scene.nightFloor;
           floor.className="library-night-floor"+(patch.region==="entrance"?" library-night-entrance":"");
           floor.setAttribute("aria-hidden","true");
-          floor.style.backgroundImage='url("'+scene.assetRoot+patch.asset+'")';
+          nightArtwork = sceneAssets.createNightArtwork(floor, sceneAssetUrl(patch.asset), () => document.createElement("img"));
+          nightArtwork.room = scene.id;
           floor.style.clipPath="polygon("+patch.polygon.map(([x,y])=>x/scene.canvas.width*100+"% "+y/scene.canvas.height*100+"%").join(",")+")";
           floor.style.maskImage="linear-gradient(90deg,#000 "+patch.fade[0]*100+"%,transparent "+patch.fade[1]*100+"%)";
           if(patch.fadeY) {
@@ -591,8 +596,12 @@
             floor.style.maskImage+=",linear-gradient(180deg,transparent "+start+",#000 "+full+",#000 "+end+",transparent "+bottom+")";
             floor.style.maskComposite="intersect";
           }
-          const probe=document.createElement("img");probe.hidden=true;probe.alt="";probe.dataset.sceneAsset="";
-          probe.src=scene.assetRoot+patch.asset;floor.append(probe);extraSceneImages.push(probe);
+          // Daytime does not request the 1.32 MB night plate. At night it joins
+          // scene readiness; later toggles prepare it before changing the light.
+          if (lighting.getLevel() > 0) {
+            nightArtwork.load().catch(() => {});
+            extraSceneImages.push(nightArtwork.image);
+          }
           backgroundFloor=floor;
         }
         if(scene.lightRig?.windowsLayer === "background") {
@@ -607,7 +616,7 @@
       // Keep the existing load/error readiness check for the painted resource.
       const image = document.createElement("img");
       image.hidden = true; image.alt = ""; image.dataset.sceneAsset = "";
-      image.src = scene.assetRoot + file;
+      image.src = sceneAssetUrl(file);
       plane.append(image);
       if(backgroundFloor)plane.append(backgroundFloor);
       if(backgroundTint)plane.append(backgroundTint);
@@ -620,7 +629,7 @@
       element.dataset.prop = prop.id;
       if (prop.clip) element.style.clipPath = prop.clip;
       const image = document.createElement("img");
-      image.src = scene.assetRoot + prop.asset;
+      image.src = sceneAssetUrl(prop.asset);
       image.alt = ""; image.draggable = false; image.dataset.sceneAsset = "";
       element.append(image);
       if (prop.material === "glass") {
@@ -645,7 +654,7 @@
       const layer = document.createElement("div");
       layer.className = "library-scene-layer library-front-edge";
       layer.setAttribute("aria-hidden", "true");
-      layer.style.backgroundImage = 'url("' + scene.assetRoot + scene.layers[0][1] + '")';
+      layer.style.backgroundImage = 'url("' + sceneAssetUrl(scene.layers[0][1]) + '")';
       layer.style.backgroundSize = "100% 100%";
       layer.style.backgroundRepeat = "no-repeat";
       layer.style.clipPath = "polygon(" + points.map(([x,y]) => (x / scene.canvas.width * 100) + "% " + (y / scene.canvas.height * 100) + "%").join(",") + ")";
@@ -657,7 +666,7 @@
       platform.setAttribute("aria-hidden", "true");
       platform.style.inset = "auto 0 0";
       platform.style.height = ((1 - scene.platform.targetTop) * 100) + "%";
-      platform.style.backgroundImage = 'url("' + scene.assetRoot + scene.layers[0][1] + '")';
+      platform.style.backgroundImage = 'url("' + sceneAssetUrl(scene.layers[0][1]) + '")';
       platform.style.backgroundSize = "100% " + (100 / (1 - scene.platform.sourceTop)) + "%";
       platform.style.backgroundPosition = "center bottom";
       platform.style.backgroundRepeat = "no-repeat";

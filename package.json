@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "prisma generate --schema=prisma/schema.prisma --generator client",
+    "predev": "node scripts/build-room-assets.mjs && prisma generate --schema=prisma/schema.prisma --generator client",
     "dev": "next dev --port 3002",
-    "build": "prisma generate --schema=prisma/schema.prisma --generator client && next build",
+    "build": "node scripts/build-room-assets.mjs && prisma generate --schema=prisma/schema.prisma --generator client && next build",
     "db:migrate:deploy": "prisma migrate deploy --config=prisma.config.ts --schema=prisma/schema.prisma",
     "db:migrate:r2-assets": "node scripts/migrate-r2-assets.mjs",
     "start": "next start",

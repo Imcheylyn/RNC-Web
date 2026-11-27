@@ -107,7 +107,7 @@
       const element=doc.createElement("div");element.className="research-robot research-robot-"+model.kind;element.dataset.robot=model.id;
       const visual=doc.createElement("div");visual.className="research-robot-visual";
       function piece(className){const part=doc.createElement("span");part.className=className;
-        const image=doc.createElement("img");image.src=scene.assetRoot+model.asset;image.alt="";image.draggable=false;image.dataset.sceneAsset="";
+        const image=doc.createElement("img");image.src=typeof window==="object"&&window.RNCRoomSceneAssets?window.RNCRoomSceneAssets.assetUrl(scene.assetRoot+model.asset):scene.assetRoot+model.asset;image.alt="";image.draggable=false;image.dataset.sceneAsset="";
         part.append(image);visual.append(part);images.push(image);return {part,image};}
       const body=piece("research-robot-piece"),head=model.neck?piece("research-robot-head"):null;
       const led=doc.createElement("span");
