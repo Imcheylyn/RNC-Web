@@ -1,0 +1,1499 @@
+{
+  "canvas": {
+    "width": 2172,
+    "height": 724
+  },
+  "layers": [
+    [
+      "library-wall",
+      "infirmary-approved-v1/01-background.webp"
+    ],
+    [
+      "library-furnishings",
+      "infirmary-approved-v1/02-furniture.webp"
+    ]
+  ],
+  "nightFloor": {
+    "asset": "infirmary-approved-v1/04-entrance-night.webp",
+    "region": "entrance",
+    "polygon": [
+      [
+        0,
+        110
+      ],
+      [
+        550,
+        110
+      ],
+      [
+        550,
+        628
+      ],
+      [
+        0,
+        628
+      ]
+    ],
+    "fade": [
+      0.17495395948434622,
+      0.2532228360957643
+    ],
+    "fadeY": [
+      0.15193370165745856,
+      0.20718232044198895,
+      0.8494475138121547,
+      0.8674033149171271
+    ]
+  },
+  "layerMasks": {
+    "library-furnishings": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%202172%20724%22%3E%3Cpath%20fill%3D%22white%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H2172V724H0Z%20M1971%20212H2130V516H1971Z%22%2F%3E%3C%2Fsvg%3E\")"
+  },
+  "props": [
+    {
+      "id": "infirmary-stretcher",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        333,
+        345,
+        501,
+        463
+      ],
+      "anchor": [
+        417.5,
+        454
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.19221915285451197,
+      "y": 0.6270718232044199,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -73.5,
+        -44,
+        73.5,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"
+    },
+    {
+      "id": "infirmary-medical-cabinet",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        476,
+        265,
+        583,
+        460
+      ],
+      "anchor": [
+        530.5,
+        452
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.24424493554327809,
+      "y": 0.6243093922651933,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -44.5,
+        -28,
+        44.5,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"
+    },
+    {
+      "id": "infirmary-record-drawers",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        688,
+        269,
+        790,
+        403
+      ],
+      "anchor": [
+        742.5,
+        438
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.34185082872928174,
+      "y": 0.6049723756906077,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -46.5,
+        -26,
+        46.5,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"
+    },
+    {
+      "id": "infirmary-wall-cabinet",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        773,
+        235,
+        892,
+        329
+      ],
+      "anchor": [
+        832,
+        401
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.3830570902394107,
+      "y": 0.5538674033149171,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -53,
+        -16,
+        53,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"
+    },
+    {
+      "id": "infirmary-triage-counter",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        584,
+        308,
+        1070,
+        526
+      ],
+      "anchor": [
+        829.5,
+        520
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.3819060773480663,
+      "y": 0.7182320441988951,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -235.5,
+        -55,
+        235.5,
+        0
+      ],
+      "clip": "polygon(0% 40.825688073394495%,7.4074074074074066% 34.403669724770644%,7.613168724279835% 7.79816513761468%,15.843621399176955% 0%,23.25102880658436% 8.256880733944955%,23.25102880658436% 32.11009174311927%,39.91769547325103% 32.11009174311927%,39.91769547325103% 41.284403669724774%,53.49794238683128% 41.284403669724774%,53.49794238683128% 25.229357798165136%,54.93827160493827% 13.761467889908257%,71.19341563786008% 11.009174311926607%,75.30864197530865% 35.321100917431195%,78.18930041152264% 33.94495412844037%,80.65843621399176% 31.19266055045872%,94.8559670781893% 31.65137614678899%,96.70781893004116% 46.788990825688074%,100% 52.293577981651374%,99.79423868312757% 93.57798165137615%,95.47325102880659% 100%,7.20164609053498% 100%,0% 94.4954128440367%)",
+      "interaction": {
+        "type": "medical-records",
+        "activity": "triage-rear",
+        "activeOnly": true,
+        "folder": [
+          702,
+          387,
+          760,
+          405
+        ],
+        "screen": {
+          "indicator": [
+            883,
+            349,
+            919,
+            373
+          ],
+          "indicatorClip": "polygon(0% 8.333333333333332%,94.44444444444444% 0%,100% 87.5%,5.555555555555555% 100%)"
+        }
+      },
+      "nightScreen": {
+        "id": "triage-screen",
+        "indicator": [
+          883,
+          349,
+          919,
+          373
+        ],
+        "indicatorClip": "polygon(0% 8.333333333333332%,94.44444444444444% 0%,100% 87.5%,5.555555555555555% 100%)"
+      }
+    },
+    {
+      "id": "infirmary-waiting-bench",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        143,
+        456,
+        471,
+        612
+      ],
+      "anchor": [
+        308,
+        587
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.141804788213628,
+      "y": 0.8107734806629834,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -151,
+        -46,
+        151,
+        2
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
+      "depth": 587
+    },
+    {
+      "id": "infirmary-waiting-bench-front",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        160,
+        524,
+        457,
+        568
+      ],
+      "anchor": [
+        308,
+        600
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.141804788213628,
+      "y": 0.8287292817679558,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -151,
+        -59,
+        151,
+        -11
+      ],
+      "clip": "polygon(0% 15.909090909090908%,7.07070707070707% 15.909090909090908%,10.774410774410773% 40.909090909090914%,88.55218855218855% 38.63636363636363%,95.95959595959596% 0%,100% 22.727272727272727%,97.97979797979798% 63.63636363636363%,91.24579124579124% 90.9090909090909%,8.417508417508419% 100%,0.33670033670033667% 65.9090909090909%)",
+      "depth": 600,
+      "depthTie": 2
+    },
+    {
+      "id": "infirmary-waiting-bench-left-arm",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        143,
+        481,
+        194,
+        611
+      ],
+      "anchor": [
+        308,
+        600
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.141804788213628,
+      "y": 0.8287292817679558,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -151,
+        -59,
+        151,
+        -11
+      ],
+      "clip": "polygon(0% 7.6923076923076925%,56.86274509803921% 0%,90.19607843137256% 6.153846153846154%,100% 22.30769230769231%,70.58823529411765% 28.46153846153846%,70.58823529411765% 55.38461538461539%,50.98039215686274% 74.61538461538461%,64.70588235294117% 90.76923076923077%,37.254901960784316% 100%,0% 93.07692307692308%,11.76470588235294% 66.15384615384615%)",
+      "depth": 600,
+      "depthTie": 2
+    },
+    {
+      "id": "infirmary-waiting-bench-right-arm",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        419,
+        475,
+        470,
+        610
+      ],
+      "anchor": [
+        308,
+        600
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.141804788213628,
+      "y": 0.8287292817679558,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -151,
+        -59,
+        151,
+        -11
+      ],
+      "clip": "polygon(0% 2.2222222222222223%,45.09803921568628% 0%,92.15686274509804% 9.62962962962963%,100% 26.666666666666668%,72.54901960784314% 50.37037037037037%,76.47058823529412% 79.25925925925927%,54.90196078431373% 97.77777777777777%,13.725490196078432% 100%,17.647058823529413% 85.92592592592592%,41.17647058823529% 72.5925925925926%,33.33333333333333% 45.925925925925924%,50.98039215686274% 23.703703703703706%)",
+      "depth": 600,
+      "depthTie": 2
+    },
+    {
+      "id": "infirmary-monitoring-station",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1365,
+        389,
+        1571,
+        570
+      ],
+      "anchor": [
+        1500.5,
+        563
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.6908379373848987,
+      "y": 0.7776243093922652,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -99.5,
+        -15,
+        99.5,
+        0
+      ],
+      "clip": "polygon(0% 28.176795580110497%,15.53398058252427% 19.337016574585636%,16.50485436893204% 8.83977900552486%,20.87378640776699% 0.5524861878453038%,44.1747572815534% 0%,50% 2.7624309392265194%,53.883495145631066% 13.259668508287293%,56.79611650485437% 11.602209944751381%,62.13592233009708% 13.259668508287293%,64.56310679611651% 14.917127071823206%,64.56310679611651% 26.519337016574585%,69.41747572815534% 27.071823204419886%,69.41747572815534% 18.23204419889503%,73.30097087378641% 16.022099447513813%,86.40776699029125% 16.022099447513813%,92.71844660194175% 18.23204419889503%,93.20388349514563% 25.41436464088398%,100% 30.939226519337016%,100% 81.21546961325967%,95.63106796116504% 88.39779005524862%,69.41747572815534% 90.05524861878453%,67.96116504854369% 85.6353591160221%,41.262135922330096% 86.74033149171271%,44.66019417475729% 93.92265193370166%,37.86407766990291% 100%,30.097087378640776% 98.34254143646409%,24.75728155339806% 92.26519337016575%,14.563106796116504% 91.16022099447514%,10.679611650485436% 82.32044198895028%,7.766990291262135% 40.331491712707184%,0% 34.25414364640884%)",
+      "interaction": {
+        "type": "medical",
+        "indicator": [
+          1407,
+          402,
+          1448,
+          425
+        ],
+        "indicatorClip": "polygon(7.317073170731707% 0%,100% 4.3478260869565215%,95.1219512195122% 100%,0% 91.30434782608695%)",
+        "activeOnly": true
+      },
+      "nightScreen": {
+        "id": "observation-screen",
+        "indicator": [
+          1407,
+          402,
+          1448,
+          425
+        ],
+        "indicatorClip": "polygon(7.317073170731707% 0%,100% 4.3478260869565215%,95.1219512195122% 100%,0% 91.30434782608695%)"
+      }
+    },
+    {
+      "id": "infirmary-observation-chair",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1466,
+        359,
+        1607,
+        483
+      ],
+      "anchor": [
+        1544.5,
+        420
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.7110957642725598,
+      "y": 0.580110497237569,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -56.5,
+        2,
+        56.5,
+        33
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
+      "depth": 420
+    },
+    {
+      "id": "infirmary-observation-chair-front",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1480,
+        395,
+        1593,
+        438
+      ],
+      "anchor": [
+        1544.5,
+        457
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.7110957642725598,
+      "y": 0.6312154696132597,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -56.5,
+        -35,
+        56.5,
+        -4
+      ],
+      "clip": "polygon(1.7699115044247788% 9.30232558139535%,13.274336283185843% 0%,33.6283185840708% 11.627906976744185%,83.1858407079646% 9.30232558139535%,100% 27.906976744186046%,100% 79.06976744186046%,79.64601769911505% 100%,35.39823008849557% 81.3953488372093%,0% 79.06976744186046%)",
+      "depth": 457,
+      "depthTie": 2,
+      "visualOnly": true
+    },
+    {
+      "id": "infirmary-arcane-diagnostics",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1586,
+        288,
+        1689,
+        475
+      ],
+      "anchor": [
+        1633,
+        440
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.751841620626151,
+      "y": 0.6077348066298343,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -45,
+        -23,
+        45,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
+      "interaction": {
+        "type": "arcane",
+        "indicator": [
+          1603,
+          302,
+          1656,
+          355
+        ],
+        "indicatorClip": "ellipse(44% 44% at 50% 50%)",
+        "activeOnly": true
+      }
+    },
+    {
+      "id": "infirmary-treatment-bed",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1642,
+        313,
+        1970,
+        504
+      ],
+      "anchor": [
+        1809.5,
+        470
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.8331031307550645,
+      "y": 0.649171270718232,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -147.5,
+        -39,
+        147.5,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
+      "nightScreen": {
+        "id": "arcane-screen",
+        "indicator": [
+          1792,
+          324,
+          1835,
+          348
+        ],
+        "indicatorClip": "polygon(0% 4.166666666666666%,100% 0%,100% 100%,0% 95.83333333333334%)"
+      }
+    },
+    {
+      "id": "infirmary-examination-lamp",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1770,
+        207,
+        1914,
+        310
+      ],
+      "anchor": [
+        1846,
+        400
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.8499079189686924,
+      "y": 0.5524861878453039,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -66,
+        -17,
+        66,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
+      "foreground": true
+    },
+    {
+      "id": "infirmary-left-medical-pipe",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1460,
+        211,
+        1557,
+        383
+      ],
+      "anchor": [
+        1513,
+        415
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.6965930018416207,
+      "y": 0.5732044198895028,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -33,
+        -24,
+        33,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"
+    },
+    {
+      "id": "infirmary-bedside-trolley",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1851,
+        390,
+        1965,
+        504
+      ],
+      "anchor": [
+        1910,
+        489
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.8793738489871087,
+      "y": 0.675414364640884,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -47,
+        -30,
+        47,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
+      "footClearance": [
+        1,
+        0.28
+      ]
+    },
+    {
+      "id": "infirmary-medical-canister",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1971,
+        213,
+        2128,
+        506
+      ],
+      "anchor": [
+        2051,
+        496
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.8830570902394107,
+      "y": 0.5870165745856354,
+      "scale": 0.55,
+      "shadow": false,
+      "footprint": [
+        -60,
+        -23,
+        60,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
+      "interaction": {
+        "type": "medical",
+        "indicator": [
+          2021,
+          362,
+          2061,
+          404
+        ],
+        "indicatorClip": "ellipse(44% 44% at 50% 50%)",
+        "activeOnly": true
+      }
+    },
+    {
+      "id": "infirmary-glass-left-frame",
+      "asset": "infirmary-approved-v1/01-background.webp",
+      "crop": [
+        1382,
+        210,
+        1399,
+        446
+      ],
+      "anchor": [
+        1410.5,
+        540
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.6494014732965009,
+      "y": 0.7458563535911602,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -27.5,
+        -140,
+        27.5,
+        0
+      ],
+      "clip": "polygon(0% 3.389830508474576%,64.70588235294117% 0%,64.70588235294117% 91.94915254237289%,100% 97.88135593220339%,35.294117647058826% 100%,0% 94.49152542372882%)"
+    },
+    {
+      "id": "infirmary-glass-side-mullion",
+      "asset": "infirmary-approved-v1/01-background.webp",
+      "crop": [
+        1443,
+        200,
+        1455,
+        467
+      ],
+      "anchor": [
+        1449,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.6671270718232044,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -6,
+        -86,
+        6,
+        -33
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
+      "visualOnly": true,
+      "depth": 548
+    },
+    {
+      "id": "infirmary-glass-curved-curb-left",
+      "asset": "infirmary-approved-v1/01-background.webp",
+      "crop": [
+        1381,
+        421,
+        1450,
+        517
+      ],
+      "anchor": [
+        1416.5,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.6521639042357275,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -33.5,
+        -102,
+        33.5,
+        -31
+      ],
+      "clip": "polygon(0% 0%,8.695652173913043% 14.583333333333334%,27.536231884057973% 27.083333333333332%,63.76811594202898% 38.54166666666667%,100% 46.875%,100% 100%,56.52173913043478% 87.5%,24.637681159420293% 76.04166666666666%,0% 58.333333333333336%)",
+      "depth": 548
+    },
+    {
+      "id": "infirmary-glass-curved-curb-middle",
+      "asset": "infirmary-approved-v1/01-background.webp",
+      "crop": [
+        1450,
+        466,
+        1500,
+        530
+      ],
+      "anchor": [
+        1475,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.679097605893186,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -25,
+        -76,
+        25,
+        -18
+      ],
+      "clip": "polygon(0% 0%,50% 14.0625%,100% 21.875%,100% 100%,50% 90.625%,0% 79.6875%)",
+      "depth": 548
+    },
+    {
+      "id": "infirmary-glass-curved-curb-right",
+      "asset": "infirmary-approved-v1/01-background.webp",
+      "crop": [
+        1500,
+        480,
+        1550,
+        537
+      ],
+      "anchor": [
+        1525,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.7021178637200737,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -25,
+        -60,
+        25,
+        -11
+      ],
+      "clip": "polygon(0% 0%,50% 8.771929824561402%,100% 15.789473684210526%,100% 100%,50% 94.73684210526315%,0% 87.71929824561403%)",
+      "depth": 548
+    },
+    {
+      "id": "infirmary-glass-front-curb",
+      "asset": "infirmary-approved-v1/01-background.webp",
+      "crop": [
+        1550,
+        489,
+        1969,
+        541
+      ],
+      "anchor": [
+        1759.5,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.8100828729281768,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -209.5,
+        -40,
+        209.5,
+        0
+      ],
+      "clip": "polygon(0% 0%,11.933174224343675% 5.769230769230769%,35.79952267303103% 11.538461538461538%,100% 13.461538461538462%,100% 100%,35.79952267303103% 100%,11.933174224343675% 98.07692307692307%,0% 92.3076923076923%)"
+    },
+    {
+      "id": "infirmary-glass-door-left-frame",
+      "asset": "infirmary-approved-v1/01-background.webp",
+      "crop": [
+        1965,
+        176,
+        1995,
+        545
+      ],
+      "anchor": [
+        1976,
+        547
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.9097605893186004,
+      "y": 0.755524861878453,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -6,
+        -11,
+        6,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"
+    },
+    {
+      "id": "infirmary-glass-door-right-frame",
+      "asset": "infirmary-approved-v1/01-background.webp",
+      "crop": [
+        2123,
+        169,
+        2151,
+        547
+      ],
+      "anchor": [
+        2137,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.9838858195211786,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -11,
+        -120,
+        11,
+        0
+      ],
+      "clip": "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"
+    },
+    {
+      "id": "infirmary-glass-main-pane",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1455,
+        179,
+        1965,
+        494
+      ],
+      "anchor": [
+        1710,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.787292817679558,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -255,
+        -52,
+        255,
+        0
+      ],
+      "clip": "polygon(0% 7.936507936507936%,18.627450980392158% 3.8095238095238098%,51.9607843137255% 1.2698412698412698%,100% 0%,100% 100%,48.03921568627451% 99.36507936507937%,28.431372549019606% 98.4126984126984%,18.627450980392158% 97.14285714285714%,0% 90.15873015873017%)",
+      "material": "glass",
+      "visualOnly": true,
+      "depthTie": -2
+    },
+    {
+      "id": "infirmary-glass-side-pane",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1394,
+        202,
+        1442,
+        459
+      ],
+      "anchor": [
+        1418,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.6528545119705341,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -24,
+        -102,
+        24,
+        0
+      ],
+      "clip": "polygon(0% 5.836575875486381%,33.33333333333333% 2.3346303501945527%,100% 0%,100% 100%,27.083333333333332% 94.55252918287937%,0% 89.10505836575877%)",
+      "material": "glass",
+      "visualOnly": true,
+      "depthTie": -2
+    },
+    {
+      "id": "infirmary-glass-door-pane",
+      "asset": "infirmary-approved-v1/02-furniture.webp",
+      "crop": [
+        1997,
+        210,
+        2115,
+        504
+      ],
+      "anchor": [
+        2056,
+        548
+      ],
+      "sourceCanvas": {
+        "width": 2172,
+        "height": 724
+      },
+      "x": 0.9465930018416207,
+      "y": 0.7569060773480663,
+      "scale": 1,
+      "shadow": false,
+      "footprint": [
+        -59,
+        -52,
+        59,
+        0
+      ],
+      "clip": "polygon(0% 0.3401360544217687%,100% 0%,100% 100%,0% 99.31972789115646%)",
+      "material": "glass",
+      "visualOnly": true,
+      "depthTie": -2
+    }
+  ],
+  "activities": [
+    {
+      "id": "triage-front",
+      "x": 0.36003683241252304,
+      "y": 0.7707182320441989,
+      "kind": "checking",
+      "label": "ตรวจแฟ้มคัดกรอง",
+      "prop": "infirmary-triage-counter",
+      "facing": -1
+    },
+    {
+      "id": "triage-rear",
+      "x": 0.39134438305709024,
+      "y": 0.6201657458563536,
+      "kind": "checking",
+      "label": "บันทึกเวชระเบียน",
+      "prop": "infirmary-triage-counter",
+      "facing": 1
+    },
+    {
+      "id": "waiting-seat-left",
+      "x": 0.10543278084714548,
+      "y": 0.8411602209944752,
+      "kind": "resting",
+      "label": "นั่งพักรอตรวจ",
+      "prop": "infirmary-waiting-bench",
+      "seated": true,
+      "facing": 1,
+      "seatFloorX": 0.10543278084714548,
+      "seatFloorY": 0.8342541436464088,
+      "seatDepthY": 0.824585635359116
+    },
+    {
+      "id": "waiting-seat-middle",
+      "x": 0.14226519337016574,
+      "y": 0.8411602209944752,
+      "kind": "resting",
+      "label": "นั่งพักรอตรวจ",
+      "prop": "infirmary-waiting-bench",
+      "seated": true,
+      "facing": 1,
+      "seatFloorX": 0.14226519337016574,
+      "seatFloorY": 0.8342541436464088,
+      "seatDepthY": 0.824585635359116
+    },
+    {
+      "id": "waiting-seat-right",
+      "x": 0.17863720073664824,
+      "y": 0.8411602209944752,
+      "kind": "resting",
+      "label": "นั่งพักรอตรวจ",
+      "prop": "infirmary-waiting-bench",
+      "seated": true,
+      "facing": 1,
+      "seatFloorX": 0.17863720073664824,
+      "seatFloorY": 0.8342541436464088,
+      "seatDepthY": 0.824585635359116
+    },
+    {
+      "id": "prepare-stretcher",
+      "x": 0.2007366482504604,
+      "y": 0.6685082872928176,
+      "kind": "preparing",
+      "label": "เตรียมรถเข็นผู้ป่วย",
+      "prop": "infirmary-stretcher",
+      "facing": -1
+    },
+    {
+      "id": "check-medical-supplies",
+      "x": 0.24447513812154695,
+      "y": 0.6712707182320442,
+      "kind": "checking",
+      "label": "ตรวจเวชภัณฑ์",
+      "prop": "infirmary-medical-cabinet",
+      "facing": -1
+    },
+    {
+      "id": "monitor-treatment",
+      "x": 0.669889502762431,
+      "y": 0.8232044198895028,
+      "kind": "monitoring",
+      "label": "อ่านผลตรวจ Arcane",
+      "prop": "infirmary-monitoring-station",
+      "facing": 1
+    },
+    {
+      "id": "observe-treatment",
+      "x": 0.7159300184162063,
+      "y": 0.6546961325966851,
+      "kind": "observing",
+      "label": "สังเกตอาการ",
+      "prop": "infirmary-observation-chair",
+      "facing": 1,
+      "seated": true,
+      "seatFloorX": 0.7034990791896869,
+      "seatFloorY": 0.6298342541436464,
+      "seatDepthY": 0.6174033149171271
+    },
+    {
+      "id": "inspect-arcane-instrument",
+      "x": 0.7412523020257827,
+      "y": 0.6560773480662984,
+      "kind": "examining",
+      "label": "ตรวจเครื่องวินิจฉัย Arcane",
+      "prop": "infirmary-arcane-diagnostics",
+      "facing": 1
+    },
+    {
+      "id": "check-patient-bed",
+      "x": 0.83195211786372,
+      "y": 0.6823204419889503,
+      "kind": "examining",
+      "label": "ตรวจอุปกรณ์ข้างเตียง",
+      "prop": "infirmary-treatment-bed",
+      "facing": -1
+    },
+    {
+      "id": "check-medical-canister",
+      "x": 0.8471454880294659,
+      "y": 0.6823204419889503,
+      "kind": "checking",
+      "label": "ตรวจเครื่องมือรักษา",
+      "prop": "infirmary-medical-canister",
+      "facing": 1
+    }
+  ],
+  "navigation": {
+    "perspectiveEdges": true,
+    "edgePadding": 0,
+    "waypoints": [
+      {
+        "x": 0.9332412523020258,
+        "y": 0.7762430939226519
+      },
+      {
+        "x": 0.9341620626151013,
+        "y": 0.7182320441988951
+      },
+      {
+        "x": 0.9341620626151013,
+        "y": 0.6671270718232044
+      },
+      {
+        "x": 0.9341620626151013,
+        "y": 0.6823204419889503
+      },
+      {
+        "x": 0.8839779005524862,
+        "y": 0.6823204419889503
+      },
+      {
+        "x": 0.83195211786372,
+        "y": 0.6823204419889503
+      },
+      {
+        "x": 0.7826887661141805,
+        "y": 0.6823204419889503
+      },
+      {
+        "x": 0.7412523020257827,
+        "y": 0.6671270718232044
+      },
+      {
+        "x": 0.7159300184162063,
+        "y": 0.6546961325966851
+      }
+    ]
+  },
+  "lightRig": {
+    "characterLighting": {
+      "interior": [
+        1375,
+        0,
+        2151,
+        548
+      ],
+      "feather": 40
+    },
+    "style": "infirmary",
+    "diffusion": 1.08,
+    "windows": [],
+    "lamps": [
+      {
+        "id": "infirmary-ceiling-left",
+        "x": 362.5,
+        "bulbY": 125,
+        "beamStartY": 125,
+        "aperture": [
+          26.5,
+          6
+        ],
+        "targetY": 580,
+        "spread": 175,
+        "depth": 24,
+        "neck": 13,
+        "halo": {
+          "rim": [
+            363,
+            118,
+            40,
+            11
+          ]
+        }
+      },
+      {
+        "id": "infirmary-ceiling-center",
+        "x": 772,
+        "bulbY": 68,
+        "beamStartY": 68,
+        "aperture": [
+          50,
+          13
+        ],
+        "targetY": 592,
+        "spread": 240,
+        "depth": 30,
+        "neck": 17,
+        "halo": {
+          "rim": [
+            772,
+            56,
+            77,
+            20
+          ]
+        }
+      },
+      {
+        "id": "infirmary-ceiling-rear",
+        "x": 1254,
+        "bulbY": 153,
+        "beamStartY": 153,
+        "aperture": [
+          29,
+          7
+        ],
+        "targetY": 570,
+        "spread": 170,
+        "depth": 24,
+        "neck": 13,
+        "halo": {
+          "rim": [
+            1253,
+            147,
+            45,
+            12
+          ]
+        }
+      },
+      {
+        "id": "infirmary-ceiling-ward",
+        "x": 1051,
+        "bulbY": 188,
+        "beamStartY": 188,
+        "aperture": [
+          25,
+          5
+        ],
+        "targetY": 520,
+        "spread": 140,
+        "depth": 22,
+        "neck": 12,
+        "halo": {
+          "rim": [
+            1051,
+            182,
+            40,
+            11
+          ]
+        }
+      },
+      {
+        "id": "infirmary-ceiling-right",
+        "x": 1941,
+        "bulbY": 66.5,
+        "beamStartY": 66.5,
+        "aperture": [
+          46,
+          12.5
+        ],
+        "targetY": 583,
+        "spread": 220,
+        "depth": 28,
+        "neck": 17,
+        "halo": {
+          "rim": [
+            1940,
+            54,
+            78,
+            21
+          ]
+        }
+      },
+      {
+        "id": "infirmary-treatment-ceiling",
+        "x": 1739.5,
+        "bulbY": 215.5,
+        "beamStartY": 215.5,
+        "aperture": [
+          35.5,
+          5.5
+        ],
+        "targetY": 486,
+        "spread": 145,
+        "depth": 21,
+        "neck": 13,
+        "characterZone": "interior",
+        "halo": {
+          "rim": [
+            1739,
+            205,
+            57,
+            14
+          ]
+        }
+      },
+      {
+        "id": "infirmary-exam-lamp",
+        "x": 1849,
+        "bulbY": 287,
+        "beamStartY": 287,
+        "aperture": [
+          34,
+          3
+        ],
+        "targetY": 416,
+        "spread": 71,
+        "depth": 12,
+        "neck": 10,
+        "sourceStrength": 0.35,
+        "characterZone": "interior",
+        "characterStrength": 0.65
+      },
+      {
+        "id": "infirmary-triage-lamp",
+        "x": 662,
+        "bulbY": 344,
+        "beamStartY": 344,
+        "aperture": [
+          23,
+          2
+        ],
+        "targetY": 402,
+        "spread": 67,
+        "depth": 12,
+        "neck": 6,
+        "tone": "warm"
+      },
+      {
+        "id": "infirmary-entry-lantern",
+        "x": 34,
+        "bulbY": 264,
+        "beamStartY": 292,
+        "aperture": [
+          7,
+          2
+        ],
+        "glowAperture": [
+          8,
+          26
+        ],
+        "targetY": 502,
+        "spread": 66,
+        "depth": 14,
+        "neck": 6,
+        "tone": "warm",
+        "wallWash": [
+          34,
+          304,
+          29,
+          89
+        ]
+      },
+      {
+        "id": "infirmary-stretcher-lantern",
+        "x": 353,
+        "bulbY": 271,
+        "beamStartY": 298,
+        "aperture": [
+          7,
+          2
+        ],
+        "glowAperture": [
+          7,
+          25
+        ],
+        "targetY": 477,
+        "spread": 69,
+        "depth": 13,
+        "neck": 6,
+        "tone": "warm",
+        "wallWash": [
+          353,
+          311,
+          32,
+          89
+        ]
+      },
+      {
+        "id": "infirmary-reception-lantern",
+        "x": 629,
+        "bulbY": 268,
+        "beamStartY": 295,
+        "aperture": [
+          7,
+          2
+        ],
+        "glowAperture": [
+          7,
+          25
+        ],
+        "targetY": 395,
+        "spread": 56,
+        "depth": 11,
+        "neck": 6,
+        "tone": "warm",
+        "wallWash": [
+          629,
+          307,
+          33,
+          86
+        ]
+      }
+    ],
+    "emissions": [
+      {
+        "id": "triage-screen",
+        "face": [
+          [
+            883,
+            351
+          ],
+          [
+            917,
+            349
+          ],
+          [
+            919,
+            370
+          ],
+          [
+            885,
+            373
+          ]
+        ],
+        "fixture": "infirmary-triage-counter"
+      },
+      {
+        "id": "observation-screen",
+        "face": [
+          [
+            1410,
+            402
+          ],
+          [
+            1448,
+            403
+          ],
+          [
+            1446,
+            425
+          ],
+          [
+            1407,
+            423
+          ]
+        ],
+        "fixture": "infirmary-monitoring-station"
+      },
+      {
+        "id": "arcane-screen",
+        "face": [
+          [
+            1792,
+            325
+          ],
+          [
+            1835,
+            324
+          ],
+          [
+            1835,
+            348
+          ],
+          [
+            1792,
+            347
+          ]
+        ],
+        "fixture": "infirmary-treatment-bed"
+      }
+    ]
+  }
+}
