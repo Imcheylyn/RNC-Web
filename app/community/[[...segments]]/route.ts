@@ -7,6 +7,7 @@ import { getCommunityContent } from "@/lib/community-management"
 import { listCommunityGallery } from "@/lib/community-gallery"
 import { prisma } from "@/lib/db"
 import { listCharacterThemeSongs } from "@/lib/community-collection"
+import { listCommunityRooms } from "@/lib/community-rooms"
 import {
   findCommunityCharacter,
   listCommunityCharacters,
@@ -21,6 +22,12 @@ const PROTECTED_PAGES: Record<string, string> = {
   "/community/rnc/profiles": "profiles.html",
   "/community/rnc/height": "height.html",
   "/community/rnc/relationships": "relationships.html",
+  "/community/rnc/rooms/library": "library.html",
+  "/community/rnc/rooms/laboratory": "library.html",
+  "/community/rnc/rooms/infirmary": "library.html",
+  "/community/rnc/rooms/library/": "library.html",
+  "/community/rnc/library": "library.html",
+  "/community/rnc/library/": "library.html",
   "/community/rnc/music": "music.html",
   "/community/rnc/music/": "music.html",
   "/community/rnc/arcade": "arcade.html",
@@ -115,6 +122,8 @@ export async function GET(request: NextRequest) {
     staffMode: boolean
     editorData?: unknown
     music?: unknown[]
+    roomSnapshot?: Awaited<ReturnType<typeof listCommunityRooms>>
+    localRoomPreview?: boolean
   } = {
     currentUser: result.session ? { id: result.session.userId, name: result.session.name, isStaff: result.session.isStaff } : null,
     characters: [],
@@ -141,7 +150,10 @@ export async function GET(request: NextRequest) {
         ]).then(([roles, users]) => ({ roles, users }))
         : Promise.resolve(undefined)
       const musicTask = filename === "music.html" ? listCharacterThemeSongs(result.session.userId) : Promise.resolve(undefined)
-      const [content, characters, editorData, music] = await Promise.all([getCommunityContent(), charactersTask, editorTask, musicTask])
+      const roomsTask = filename === "library.html" ? listCommunityRooms() : Promise.resolve(undefined)
+      const [content, characters, editorData, music, roomSnapshot] = await Promise.all([
+        getCommunityContent(), charactersTask, editorTask, musicTask, roomsTask,
+      ])
       if (filename === "editor.html" && storedCharacter) {
         const character = characters[0]
         if (!character || (!staffEditor && character.ownerId !== result.session.userId)) {
@@ -152,6 +164,14 @@ export async function GET(request: NextRequest) {
       bootstrap.characters = characters
       if (editorData) bootstrap.editorData = editorData
       if (music) bootstrap.music = music
+      if (roomSnapshot) {
+        bootstrap.roomSnapshot = roomSnapshot
+        // Opt-in visual testing only. The real snapshot and spawn policy are
+        // untouched, and production never grants this capability.
+        if (process.env.NODE_ENV === "development"
+          && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
+          && url.searchParams.get("chibiPreview") === "1") bootstrap.localRoomPreview = true
+      }
     } catch (error) {
       console.error("[community/page] character data load failed", error)
       return new Response("Character data is temporarily unavailable.", {
@@ -174,7 +194,7 @@ export async function GET(request: NextRequest) {
   html = html.replace("</head>", '<link rel="stylesheet" href="/community/rnc/community-brand.css?v=wordmark-20261107-v1">' + "\n</head>")
   html = html.replace("</body>", '<script src="/community/rnc/community-brand.js?v=wordmark-20261107-v1" defer></script>' + "\n</body>")
   html = html.replace("</body>", '<script src="/community/rnc/staff-entry.js?v=staff-error-detail-20261026" defer></script>' + "\n</body>")
-  html = html.replace("</body>", '<script src="/community/rnc/community-content.js" defer></script>' + "\n</body>")
+  html = html.replace("</body>", '<script src="/community/rnc/community-content.js?v=rooms-relocated-20261127-v1" defer></script>' + "\n</body>")
   if (filename !== "labuu-run.html") html = html.replace("</body>", '<script src="/community/rnc/site-cursor.js?v=site-cursor-recovery-20261116-v6" defer></script>' + "\n</body>")
   html = html.replace("</body>", '<script src="/community/rnc/frame-navigation.js?v=music-nav-20261107-v1" defer></script>' + "\n</body>")
   if (filename !== "connect.html") {
