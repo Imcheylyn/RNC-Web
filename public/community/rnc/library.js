@@ -630,6 +630,7 @@
       if (prop.clip) element.style.clipPath = prop.clip;
       const image = document.createElement("img");
       image.src = sceneAssetUrl(prop.asset);
+      if (prop.cutoutAsset) sceneAssets.maskBackground(image, sceneAssetUrl(prop.cutoutAsset));
       image.alt = ""; image.draggable = false; image.dataset.sceneAsset = "";
       element.append(image);
       if (prop.material === "glass") {

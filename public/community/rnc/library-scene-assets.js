@@ -40,7 +40,16 @@
     }
     return { image, load, get ready() { return ready; } };
   }
-  const api = { assetUrl, createNightArtwork };
+  function maskBackground(image, furnitureSource) {
+    // This mask covers the full source bitmap, not its cropped DOM box, so it
+    // stays registered with the furniture at every viewport size and camera pan.
+    // XOR a solid mask with the existing atlas alpha to keep only architecture.
+    image.style.maskImage = 'linear-gradient(#fff,#fff),url("' + furnitureSource + '")';
+    image.style.maskSize = "100% 100%";
+    image.style.maskRepeat = "no-repeat";
+    image.style.maskComposite = "exclude";
+  }
+  const api = { assetUrl, createNightArtwork, maskBackground };
   if (typeof module === "object" && module.exports) module.exports = api;
   else window.RNCRoomSceneAssets = api;
 })();

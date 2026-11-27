@@ -7,7 +7,10 @@ const scene = require("../public/community/rnc/library-scene.js");
 const sources = new Set();
 for (const room of Object.values(scene.rooms)) {
   for (const [, file] of room.layers) sources.add(room.assetRoot + file);
-  for (const item of [...room.props, ...(room.robots || [])]) sources.add(room.assetRoot + item.asset);
+  for (const item of [...room.props, ...(room.robots || [])]) {
+    sources.add(room.assetRoot + item.asset);
+    if (item.cutoutAsset) sources.add(room.assetRoot + item.cutoutAsset);
+  }
   if (room.nightFloor) sources.add(room.assetRoot + room.nightFloor.asset);
 }
 // Also fingerprint scripts/styles actually shipped by the Rooms document and its

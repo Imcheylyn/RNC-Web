@@ -22,7 +22,9 @@
     // The two source plates keep every pixel at its approved scene coordinate.
     // The lower furniture plane provides the complete art; these masks only
     // lift the appropriate table/chair/arm in front of a passing resident.
-    const wall=(id,bounds,feet)=>add(rect(id,bounds,feet,{asset:background}));
+    // Architecture may occlude a rear walker, but must never overwrite the
+    // original furniture silhouettes, including their fine chair/table edges.
+    const wall=(id,bounds,feet)=>add(rect(id,bounds,feet,{asset:background,cutoutAsset:furniture}));
     wall("shelves-left",[152,150,298,473],[152,453,298,472]);
     wall("shelves-left-bay",[294,209,777,469],[294,449,777,470]);
     wall("shelves-main",[825,203,1348,470],[825,450,1348,470]);
@@ -36,9 +38,9 @@
     // Include the table lamps in the same foreground cutout as their tables.
     // Otherwise the lifted bookshelf plane can paint over the lamps at the
     // back edge, making them look embedded in the shelves.
-    const left=add(part("reading-table-left",[[708,502],[799,415],[799,349],[890,349],[890,435],[951,415],[910,508],[902,615],[877,615],[880,519],[745,519],[738,615],[709,615]],
+    const left=add(part("reading-table-left",[[704,505],[795,411],[795,346],[894,346],[894,411],[960,411],[915,511],[905,618],[874,618],[877,522],[748,522],[741,618],[706,618]],
       [709,513,953,615],{depth:618,interaction:{type:"reading",leafOnly:true,book:[792,479],bookSize:[80,22],activeOnly:true}}));
-    const right=add(part("reading-table-middle",[[1216,414],[1290,414],[1290,349],[1390,349],[1390,451],[1489,501],[1488,615],[1461,615],[1453,519],[1264,519],[1268,615],[1240,615],[1236,507]],
+    const right=add(part("reading-table-middle",[[1212,411],[1286,411],[1286,346],[1394,346],[1394,415],[1493,499],[1491,618],[1458,618],[1450,522],[1267,522],[1271,618],[1237,618],[1233,509]],
       [1238,513,1489,615],{depth:618,interaction:{type:"reading",leafOnly:true,book:[1332,483],bookSize:[80,22],activeOnly:true}}));
     const chairs=[
       ["left-outer-near",[[650,458],[681,443],[698,449],[707,505],[710,577],[697,611],[679,612],[678,550],[659,540],[649,515]],[649,575,713,612]],
