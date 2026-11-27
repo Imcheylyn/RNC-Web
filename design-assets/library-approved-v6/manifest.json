@@ -1,0 +1,31 @@
+{
+  "mode": "built-in image_gen",
+  "reference": "approved-reference.png",
+  "canvas": {
+    "width": 2172,
+    "height": 724
+  },
+  "runtimeAssets": [
+    {
+      "file": "public/assets/rooms/library-approved-v6/01-background.webp",
+      "pngSource": "layers/01-background.png",
+      "bytes": 389308,
+      "prompt": "Use case: precise-object-edit. Asset type: clean architectural background plate for a layered pixel-art game scene. Image 1 is the approved composition and edit target. Keep the EXACT original 2172x724 canvas, framing, scale, camera, architectural geometry, checker floor grid, platform fascia, lighting, colors and pixel-art style. Remove ONLY the free-standing interactive furniture: the librarian counter and staff chair at the front left; the globe just left of center; both central reading tables with every chair, book and desk lamp; and the right-hand sofa, round side table, record player and its cabinet. Reconstruct the floor and lower rear-wall bookshelves seamlessly behind those removed objects. Keep every wall bookcase, book spine, wall lamp, window, arch and the front platform edge in its original position. Remove the shadows belonging to removed movable furniture; keep the original architectural daylight shadows. Do not redesign, move, resize or add anything. The result must be an empty, exact-alignment environment plate that can have the original furniture composited back onto it. Full opaque background, no text, no people, no labels."
+    },
+    {
+      "file": "public/assets/rooms/library-approved-v6/02-furniture.webp",
+      "pngSource": "layers/02-furniture.png",
+      "bytes": 388956,
+      "transparent": true,
+      "prompt": "Use case: background-extraction. Asset type: exact-alignment transparent furniture sprite atlas, for compositing over an architectural game background. Image 1 is the approved composition and edit target. Keep the EXACT original 2172x724 canvas, aspect ratio, coordinates, object scale, camera and pixel-art details. Extract ALL and ONLY the original free-standing furniture into ONE transparent layer, retaining every object in exactly its original location: (a) the front-left librarian counter, plant, catalog box, lamps and staff chair, approximately x45-445 y420-615; (b) the standing globe, x400-490 y350-493; (c) the LEFT reading table together with ALL its chairs, lamps and books, x640-1005 y350-616; (d) the RIGHT reading table with ALL chairs, lamps and books, x1150-1540 y350-616; (e) the RIGHT sofa, small round side table with book, record player and its cabinet, x1780-2110 y370-585. Preserve the original furniture pixels, colors and edges as closely as possible, with no redesign or changing size, shape, number, orientation or position. Make the architecture, wall bookcases, floor, platform, sky, windows and the spaces BETWEEN furniture parts (including chair legs and under tables) genuinely transparent alpha. No checkerboard backdrop, no substitute solid background, no floor plane, no text. Do not pack, trim, center, rearrange, mirror or duplicate the objects. Keep the empty transparent margin above the objects and the original full scene extent; object alignment is essential. Retain only tiny contact shadows immediately under furniture feet, with soft transparent edges."
+    }
+  ],
+  "layerIndex": "layer-index.json",
+  "preservedMotion": "preserved-motion.json",
+  "notes": [
+    "The PNG furniture atlas retains the approved image coordinates. The web renders individual tables, chairs, backrests, sofa arms, counter, globe and record player as separate depth masks over that atlas.",
+    "The complete furniture plane preserves artwork between the masks; all image URLs reuse the same cached atlas.",
+    "Seat entry/exit translates the existing single Chibi image and its hit target. The walking engine and gait are unchanged.",
+    "All interaction selection is client-side. No database schema or additional room roster polling was introduced."
+  ]
+}
