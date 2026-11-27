@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#4b3b31"/><stop offset="1" stop-color="#967b58"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#f1dbaf"/><stop offset="1" stop-color="#c3ab7e"/></linearGradient>
+  <pattern id="tiles" width="140" height="52" patternUnits="userSpaceOnUse"><rect width="140" height="52" fill="#a48a64"/><path d="M0 0H140V52H0Z" fill="none" stroke="#c1a67e" stroke-width="2"/></pattern>
+  <g id="window"><path d="M0 370V120a90 90 0 0 1 180 0v250Z" fill="url(#glass)" stroke="#604831" stroke-width="15"/><path d="M90 30V370M0 150H180M0 255H180" fill="none" stroke="#82633f" stroke-width="8"/></g>
+  <g id="bed"><path d="M0 0V170M400 25V170M0 120H400" stroke="#5c5140" stroke-width="12" fill="none"/><path d="M8 62H392V120H8Z" fill="#d4c9ad" stroke="#8e8066" stroke-width="5"/><path d="M12 65H90V100H12Z" fill="#ece3c8"/><path d="M115 63H390V119H115Z" fill="#a9ac96"/><path d="M115 63V119M160 65H390" stroke="#838f7e" stroke-width="4"/></g>
+  <g id="curtain"><path d="M0 0H470V320H0Z" fill="#8b8870" stroke="#c1ad83" stroke-width="5"/><path d="M35 0V320M75 0V320M115 0V320M155 0V320M195 0V320M235 0V320M275 0V320M315 0V320M355 0V320M395 0V320M435 0V320" stroke="#6f735f" stroke-width="7" opacity=".5"/></g>
+ </defs>
+ <rect width="1672" height="941" fill="url(#wall)"/>
+ <path d="M0 125H1672M0 635H1672" stroke="#d2ab6f" stroke-width="12"/>
+ <use href="#window" x="235" y="140"/><use href="#window" x="1245" y="140"/>
+ <use href="#curtain" x="40" y="235"/><use href="#curtain" x="1160" y="235"/>
+ <use href="#bed" x="78" y="461"/><use href="#bed" x="1192" y="461"/>
+ <rect x="660" y="405" width="350" height="220" fill="#6a523a" stroke="#c19c68" stroke-width="5"/>
+ <path d="M660 515H1010M835 405V625" stroke="#aa8758" stroke-width="5"/>
+ <g fill="#c2c6aa" stroke="#786b50" stroke-width="4"><rect x="704" y="438" width="42" height="62"/><rect x="765" y="445" width="35" height="55"/><rect x="874" y="430" width="58" height="70"/></g>
+ <circle cx="836" cy="290" r="58" fill="#d8c498" stroke="#a7834e" stroke-width="6"/><path d="M815 251H857V269H875V311H857V329H815V311H797V269H815Z" fill="#866a4b"/>
+ <path d="M80 0V140M835 0V155M1580 0V140" stroke="#c99b55" stroke-width="5"/>
+ <g fill="#efd6a2" stroke="#9b713b" stroke-width="5"><path d="M45 140H115L105 190H55Z"/><path d="M800 155H870L860 205H810Z"/><path d="M1545 140H1615L1605 190H1555Z"/></g>
+ <rect y="658" width="1672" height="130" fill="url(#tiles)"/>
+ <path d="M0 790H1672" stroke="#d0a465" stroke-width="10"/>
+ <rect y="799" width="1672" height="142" fill="#4b382a"/>
+ <path d="M0 830H1672M0 915H1672" stroke="#a28153" stroke-width="5"/>
+</svg>

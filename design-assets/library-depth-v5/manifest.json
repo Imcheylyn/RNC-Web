@@ -1,0 +1,39 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "Keep the existing front-facing view, deepen the floor, and compose furniture into functional groups with front/back aisles.",
+  "reference": "C:/ProjectsV2/RNC-Web/public/assets/rooms/library-activity-clean-v4.png",
+  "assets": [
+    {
+      "file": "C:/ProjectsV2/RNC-Web/public/assets/rooms/library-room-depth-v5.webp",
+      "source": "C:/Users/admin/.codex/generated_images/01a1c982-2c2d-7ca2-894d-3012f1ce335f/exec-220ef6c9-8ac7-481a-ba61-522033e231fa.png",
+      "prompt": "Use case: precise-object-edit. Asset type: a production wide pixel-art library room environment plate for a side-view 2.5D web game. Input image 1 is the edit target and exact style/palette reference. Redesign its spatial staging so it feels like a furnished institutional library room, not a flat lineup of objects on a narrow stage. Preserve the same cool gray-green/charcoal palette, hand-painted pixel-art style, pale stone vaulted ribs, high arched clerestory windows, black-and-white checkered stone floor, soft daylight and low dark front platform fascia. Keep a wide horizontal 3:1 canvas, ideally 2172 by 724. Important structural change: move the rear wall/floor join up to about 59% of canvas height; the checkered walkable floor must have convincing perspective and extend from 59% to 85% of canvas height, giving a genuinely deep open room. The dark front platform vertical fascia remains at 85%-98%. Render the room from a slightly elevated front-facing cutaway camera so room depth and both ends are readable; do not switch to a top-down isometric board. Arrange tall charcoal wooden bookcases against the entire rear wall in architectural bays, including the right end, packed with muted multicolored books and a few catalog boxes. Place three high arched windows above them, not giant empty walls. Include small shaded wall lamps between the bays. Side wall returns at the left and right frame the interior subtly and make it feel enclosed. Keep the central and foreground checkered floor completely clear for separately composited interactive furniture and character sprites: no desks, reading tables, chairs, sofas, record players, globes, carts, freestanding shelves, rugs, people, labels, text, UI, borders or watermarks on that floor. Clean contact shadows at the rear bookcase bases only. This is the environmental architecture layer; do not prepaint any of the interactive furniture into it. The output must remain pixel-art with controlled visible pixel edges, restrained detail, a quiet lived-in library character and coherent mild top-down furniture perspective.",
+      "size": [
+        2172,
+        724
+      ],
+      "bytes": 408216
+    },
+    {
+      "file": "C:/ProjectsV2/RNC-Web/public/assets/rooms/library-bookcase-island-v1.webp",
+      "source": "C:/Users/admin/.codex/generated_images/01a1c982-2c2d-7ca2-894d-3012f1ce335f/exec-9c90023a-0a45-43ad-8eeb-a34fe734c69e.png",
+      "prompt": "Use case: stylized-concept. Asset type: isolated production pixel-art furniture sprite for the referenced cool gray library room. Input image 1 is a palette, material, pixel-art and mild top-down front-facing perspective reference only. Create ONE freestanding low double-sided library bookcase island, a single broad rectangular charcoal-painted wood shelving run with two deep shelves of muted gray-green, brown, blue and cream book spines, a visible flat top and a narrow right end panel showing a modest amount of depth. It must read as a practical library stack dividing reading aisles, not a chest, cabinet, desk or wall. Wider than tall, approximate visible shape 800px wide by 520px high on a square canvas. Restrained institutional 20th-century style, cool charcoal/gray-green palette, same hand-painted pixel-art edges as the reference, clean silhouette and coherent lighting from upper left. Fully isolated on genuine transparent alpha, centered with all feet inside the canvas. No floor, no backdrop, no cast shadow outside the object, no furniture group, no people, no readable text, no gold ornament, no logos. Keep the two rows of books readable and avoid tiny unnecessary surface detail.",
+      "size": [
+        768,
+        512
+      ],
+      "crop": [
+        52,
+        143,
+        718,
+        413
+      ],
+      "bytes": 180524
+    }
+  ],
+  "runtime": {
+    "imageReuse": "Two book islands share one transparent image; existing sofa, desk, globe, record player and table art are reused.",
+    "platformTop": 0.84,
+    "walkableBack": 0.647,
+    "movementModuleUnchanged": true
+  }
+}

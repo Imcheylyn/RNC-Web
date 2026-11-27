@@ -10,7 +10,11 @@ const weaponBadgeNames = {
 };
 const characterParams = new URLSearchParams(location.search);
 const requestedId = characterParams.get("id") || "";
-const characterReturnUrl = characterParams.get("from") === "height" ? "/community/rnc/height" : "/community/rnc";
+const characterReturnUrls = { height: "/community/rnc/height", library: "/community/rnc/rooms/library", laboratory: "/community/rnc/rooms/laboratory", infirmary: "/community/rnc/rooms/infirmary" };
+const characterReturnSource = characterParams.get("from");
+const characterReturnUrl = Object.hasOwn(characterReturnUrls, characterReturnSource) ? characterReturnUrls[characterReturnSource] : "/community/rnc";
+const characterReturnLabels = { height: "กลับไปหน้า Height", library: "กลับไปห้องสมุด", laboratory: "กลับไปห้องวิจัย", infirmary: "กลับไปห้องพยาบาล" };
+const characterReturnLabel = characterReturnLabels[characterReturnSource] || "กลับไปหน้าแกลเลอรี";
 const staffContext = characterParams.get("staff") === "1" && window.RNCCharacterStore.currentUser?.isStaff === true;
 if (staffContext) {
   const staffReturn = "/community/staff#characters";
@@ -19,7 +23,7 @@ if (staffContext) {
   const backLink = document.querySelector(".scene-toolbar .toolbar-left a:first-child");
   if (backLink) {
     backLink.href = characterReturnUrl;
-    if (characterParams.get("from") === "height") backLink.setAttribute("aria-label", "กลับไปหน้า Height");
+    backLink.setAttribute("aria-label", characterReturnLabel);
   }
   document.querySelectorAll(".enemy-back").forEach(link => { link.href = characterReturnUrl; });
 }
@@ -316,7 +320,7 @@ if (!character) {
   notice.textContent = "ไม่พบตัวละครนี้ในคลัง";
   const link = document.createElement("a");
   link.href = staffContext ? "/community/staff#characters" : characterReturnUrl;
-  link.textContent = characterParams.get("from") === "height" ? "กลับไปหน้า Height" : "กลับไปหน้าแกลเลอรี";
+  link.textContent = characterReturnLabel;
   notice.appendChild(link);
   document.querySelector(".character-scene").appendChild(notice);
 } else if (character.characterType === "Monster") {

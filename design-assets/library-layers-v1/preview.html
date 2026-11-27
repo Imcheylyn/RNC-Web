@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library layers · Review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#1b1715;color:#edddc5;font:14px/1.6 Arial,sans-serif}main{max-width:1250px;margin:auto}h1{font:400 28px/1.2 Georgia,serif;margin:0 0 8px}p{margin:0 0 16px;color:#c7b39a}.toolbar,.layers{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}button,select{font:inherit;padding:8px 14px;border:1px solid #856640;border-radius:4px;background:#34271e;color:#eedcc1;cursor:pointer}button[aria-pressed=true]{background:#785632}label{padding:7px 12px;background:#30251e;border-radius:4px}input{accent-color:#d2a66b;margin-right:7px}.stage{position:relative;width:100%;aspect-ratio:1672/941;background:#39271e;overflow:hidden}.stage.checker{background-color:#ddddda;background-image:linear-gradient(45deg,#aaa9a7 25%,transparent 25%),linear-gradient(-45deg,#aaa9a7 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#aaa9a7 75%),linear-gradient(-45deg,transparent 75%,#aaa9a7 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}#stack{position:absolute;inset:0}footer{margin-top:16px;font-size:13px;color:#c7b39a}.note{font-size:12px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f0c18a;outline-offset:3px}[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<h1>Library · PNG layers</h1>
+<p>ชุดภาพร่างสำหรับตรวจการซ้อนเลเยอร์ · ภาพต้นฉบับยังเก็บไว้ครบ</p>
+<div class="toolbar">
+<button type="button" data-view="layers" aria-pressed="true">ซ้อนเลเยอร์</button>
+<button type="button" data-view="original" aria-pressed="false">ภาพต้นฉบับ</button>
+<label for="backdrop">พื้นหลังตรวจภาพ <select id="backdrop"><option value="solid">น้ำตาลเข้ม</option><option value="checker">ตารางโปร่งใส</option></select></label>
+</div>
+<div class="layers" aria-label="เปิดปิดเลเยอร์">
+<label><input type="checkbox" data-target="background" checked>01 · Background</label>
+<label><input type="checkbox" data-target="shelves" checked>02 · Shelves</label>
+<label><input type="checkbox" data-target="ground" checked>03 · Ground</label>
+<label><input type="checkbox" data-target="furniture" checked>04 · Furniture</label>
+<label><input type="checkbox" data-target="foreground" checked>05 · Foreground</label>
+</div>
+<div class="stage" role="img" aria-label="ภาพห้องสมุดที่ประกอบจากเลเยอร์โปร่งใส">
+<div id="stack">
+<img id="background" src="01-background.png" alt="ผนัง หน้าต่างและสถาปัตยกรรม">
+<img id="shelves" src="02-shelves.png" alt="ชั้นหนังสือและของตกแต่งบนชั้น">
+<img id="ground" src="03-ground.png" alt="พื้นกระเบื้อง">
+<img id="furniture" src="04-furniture.png" alt="โต๊ะ เก้าอี้ โซฟา บันไดและของตั้งพื้น">
+<img id="foreground" src="05-foreground.png" alt="ขอบทองและแผงไม้ด้านหน้า">
+</div>
+<img id="original" src="original-reference.png" alt="ภาพห้องสมุดต้นฉบับ" hidden>
+</div>
+<footer>
+<p id="status" role="status" aria-live="polite">แสดงครบ 5 เลเยอร์</p>
+<p class="note">ฉากหลังส่วนที่เคยถูกเฟอร์นิเจอร์บังเป็นส่วนวาดเติมจาก ImageGen จึงไม่เหมือนภาพต้นฉบับทุกพิกเซล ภาพส่งออกบางชั้นกว้างต่างกัน 1–2 px; หน้านี้ปรับให้ซ้อนบนกรอบ 1672 × 941 เดียวกันโดยไม่ตัดขอบโปร่งใส</p>
+</footer>
+</main><script>
+const stack=document.getElementById('stack'),original=document.getElementById('original'),status=document.getElementById('status'),stage=document.querySelector('.stage');
+let view='layers';
+function update(){stack.hidden=view!=='layers';original.hidden=view!=='original';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));document.querySelectorAll('[data-target]').forEach(c=>document.getElementById(c.dataset.target).hidden=!c.checked);status.textContent=view==='original'?'ภาพต้นฉบับ':'เปิดอยู่ '+document.querySelectorAll('[data-target]:checked').length+' จาก 5 เลเยอร์';}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;update();}));
+document.querySelectorAll('[data-target]').forEach(c=>c.addEventListener('change',update));
+document.getElementById('backdrop').addEventListener('change',e=>stage.classList.toggle('checker',e.target.value==='checker'));
+update();
+</script></body></html>

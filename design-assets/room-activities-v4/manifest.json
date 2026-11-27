@@ -1,0 +1,96 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "file": "library-activity-clean-v4.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGB"
+    },
+    {
+      "file": "library-tables-v4.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        1336,
+        232,
+        2172,
+        533
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "groups": [
+        [
+          36,
+          373,
+          294,
+          531
+        ],
+        [
+          12,
+          232,
+          282,
+          533
+        ],
+        [
+          3,
+          274,
+          272,
+          533
+        ]
+      ]
+    },
+    {
+      "file": "research-activity-clean-v4.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGB"
+    },
+    {
+      "file": "research-bench-v4.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        546,
+        238,
+        2072,
+        548
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "key": "library-clean",
+      "prompt": "Use case: precise-object-edit. Produce a clean background plate for this exact pixel-art game room. Full opaque canvas, same 2172 x 724 dimensions and framing.\nRemove ONLY the three reading-table groups along the RIGHT wall, including all their chairs, tabletop books and tabletop potted plants (roughly x=1335..2172, y=380..535). Restore the cool gray wall and black-and-off-white checkerboard floor that would be behind them. The wall/floor boundary in this cleared right-hand section should be near y=510 (70.5% height), leaving a clear shallow walking aisle. Keep the bookcases, all book carts, floor-standing plants, arched windows, wall lamps, floor elsewhere and raised dark gray platform EXACTLY unchanged. No new objects. No furniture remaining in the cleared section. Preserve crisp pixel texture, cool-gray palette, neutral lighting, full ceiling and platform front. Do not crop, resize, recompose, or recolor the rest of the scene."
+    },
+    {
+      "key": "library-furniture",
+      "prompt": "Use case: background-extraction. Create a registered transparent furniture layer from this image, same full 2172 x 724 canvas.\nKeep ONLY the THREE reading-table groups along the right wall, including their chairs, tabletop books and tabletop potted plants (original locations approximately x=1335..2172, y=380..535). Every other pixel must be genuinely transparent. Preserve the original ABSOLUTE coordinates, sizes, colors, pixel-art texture and spacing of these three groups. Do not pack, recenter, crop, enlarge or rearrange them. The left 60% of the full canvas stays completely transparent. Make gaps between table/chair legs and around leaves transparent too. Remove the floor, wall, windows, shelves, book carts and platform entirely. No checkerboard visualization painted into the image. No new objects, no glow. True alpha transparency on an otherwise empty full-size canvas."
+    },
+    {
+      "key": "research-clean",
+      "prompt": "Use case: precise-object-edit. Produce the clean background plate for this exact pixel-art research room, same full 2172 x 724 dimensions and framing.\nRemove ONLY the middle-left laboratory workbench with its microscope, glassware and binders AND the small wheeled stool in front of that bench (approximately x=560..871,y=392..542). Restore the atrium railing/wall behind the bench and gray reflective floor behind and beneath it. Keep the floor back edge near y=510, so this becomes a real clear walking aisle when the bench is placed farther forward later.\nPreserve everything else EXACTLY: botanical glass tank and column at left, circular planter to the right of the bench, all domes, balconies, office/service wall, telephone, robots, lamps, far cabinets, floor pattern, ceiling and platform. No additions or changes outside this small bench/stool region. Maintain the same cool-gray pixel-art texture and neutral lighting. No reframing, no resizing, no warm filter."
+    },
+    {
+      "key": "research-furniture",
+      "prompt": "Use case: background-extraction. Extract a registered full-canvas transparent furniture layer from this pixel-art research image. Output same 2172 x 724 canvas.\nKeep ONLY the middle-left laboratory workbench with its microscope, glassware, binders and the small wheeled stool directly in front (approximately x=560..871,y=392..542). Preserve original absolute positions, dimensions, all pixel detail and cool colors. Everything else, including the wall/floor, tank, column, planter, railing, robots and platform, is genuinely transparent. Gaps around/between stool legs must be transparent. Do not recenter, pack, crop, resize or redesign the bench or stool. The full large canvas and original coordinates are essential for layering. No checkerboard backdrop, no new objects, no shadows from the room."
+    }
+  ],
+  "note": "Registered transparent furniture permits real front/back routes without leaving furniture baked into the background."
+}

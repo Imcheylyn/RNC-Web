@@ -1,0 +1,35 @@
+{
+  "mode": "built-in image_gen",
+  "direction": "Cool gray institutional rooms based on user references, retaining pixel art and the shared raised platform.",
+  "floor": {
+    "back": 0.705,
+    "front": 0.826
+  },
+  "platformTop": 0.84,
+  "assets": [
+    {
+      "room": "library",
+      "asset": "public/assets/rooms/library-cool-v3.png",
+      "canvas": {
+        "width": 2172,
+        "height": 724
+      }
+    },
+    {
+      "room": "laboratory",
+      "asset": "public/assets/rooms/research-cool-v3.png",
+      "canvas": {
+        "width": 2172,
+        "height": 724
+      }
+    }
+  ],
+  "prompts": {
+    "library": "Use case: style-transfer / precise-object-edit.\nAsset: a finished 3:1 panoramic pixel-art library game map, opaque, ideally 2172 x 724.\nImage 1 is the current Library EDIT TARGET. Image 2 is the AUTHORITATIVE concept reference for architecture, materials and atmosphere. Image 3 is ONLY a reference for the existing game's raised platform and shallow side-view composition.\n\nRedesign the Library to match image 2 while retaining crisp detailed PIXEL ART and a shallow, almost front-on 2D game-stage camera. Use tall blackened wood bookcases, pale cool-gray concrete/stone walls with high curved structural ribs and arched clerestory windows, restrained institutional reading tables, a few potted plants and small metal book carts. Translate the long library corridor in the reference into a wide sideways room suitable for characters walking left and right. Bookcases and tables sit near the BACK of the walking band; leave generous walking space in front. Place reading tables mainly toward the right and dark shelves toward the left and middle, with a few clear foreground objects for depth. Keep the room quiet, ordered and believable.\nRemove the target's ornate gold fantasy arches, gilded trim, giant clock/hourglass shrine, red sofa and heraldic banners. Replace their architecture with the reference's calm gray institutional library.\n\nLOCK GAME GEOMETRY: walking floor begins at 70.5% image height; the straight horizontal front lip of the raised platform is at 84%. Leave the 71–83% strip open and use black-and-off-white checkerboard stone tiles as in the concept reference. Below 84%, show the platform's vertical front face down to 98%, as plain charcoal-gray stone/metal panels with subtle silver-gray seams, NO gold border or ornamental emblems. No stairs, ramps, front safety railing or foreground leaves covering the walking strip. Show the entire ceiling and entire front platform.\nCOLOR AND LIGHT: cool desaturated gray, muted gray-green, off-white stone, dark brown-black wood, restrained faded book colors. Soft cool daylight, tiny warm-neutral wall lamps only. NO yellow/orange wash, NO sepia, NO golden trim, NO fog, NO bloom. Clearly pixel-art, not a 3D render or photo. No people, chibi, UI, text, watermarks, logos. This must be a coherent sibling of the research atrium in the same gray institutional setting.",
+    "laboratory": "Use case: style-transfer / precise-object-edit.\nAsset: finished opaque 3:1 panoramic PIXEL ART research-atrium game map, ideally 2172 x 724.\nImage 1 is the current Research room EDIT TARGET. Image 2 is the AUTHORITATIVE architecture/material/lighting reference. Preserve the game's existing raised platform and side-view walking layout while moving the scene toward that reference.\n\nKeep the recognizable curving research atrium, off-white balcony galleries, the perforated white dome in the distance, curved gray service wall on the right, round flush ceiling lights and the small existing standing robot and floor-cleaning robot. Make this feel like the quiet institutional research concourse in image 2. Use subdued gray metal, cool off-white concrete, glass, muted gray-green and very restrained plants. Simplify the dense decorative hanging vines and remove decorative banners, gold edging, gold badges and ornamental panels. Reduce visual clutter; retain only a few functional cabinets or benches at the far back/edges, and incorporate the reference's small wall telephone/service equipment on the right. Do not turn it into a gold luxury laboratory.\nKeep recognizable left/center/right landmarks and a clear walking lane.\n\nLOCK GEOMETRY: keep the same 3:1 panoramic framing and shallow front-on game-stage camera; the walking floor begins at 70.5% height and the straight front platform lip is at 84%. Keep the walking strip from 71% to 83% open. The vertical platform front occupies 84–98% height, in plain charcoal-gray metal/concrete with subtle silver-gray seams. NO gold edging, atom crests or ornate emblems. No foreground rails, stairs, ramps or foreground plants obscuring the walking area.\nLighting: cool neutral daylight and white-neutral ceiling lights. Reflective gray-green floor, restrained realistic highlights, tiny warm accents only in robot indicators or small wall lamps. Remove the amber sunlight rectangles and ALL room-wide yellow/orange glow. No sepia, fog or bloom. Match a muted cool-gray library in the same building. Crisp rich pixel texture, not a photograph or 3D render. Do not add people/chibi, UI, new signage, watermark or logos."
+  },
+  "references": {
+    "library": "design-assets/cool-rooms-v3/library-reference.png",
+    "laboratory": "design-assets/cool-rooms-v3/research-reference.png"
+  }
+}

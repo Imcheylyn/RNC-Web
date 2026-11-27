@@ -388,8 +388,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .card-name { font-size: 18px; line-height: 1.04; text-shadow: 0 1px 4px #231510; }
 .card-owner { display: block; margin-top: 7px; color: #f5dfd0; font: 10px Sarabun, sans-serif; }
 .empty-result { grid-column: 1/-1; align-self: start; padding: 85px 15px; color: #bbaea2; text-align: center; }
-.panel-footer { height: 30px; display: flex; align-items: center; justify-content: center; color: #b9957d; font-size: 12px; }
+.panel-footer { width: min(85vw, 1480px); height: 60px; flex-shrink: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 0 30px 20px 64px; color: #b9957d; font-size: 12px; }
+.panel-footer .footer-copyright { display: flex; align-items: center; min-height: 40px; white-space: nowrap; }
 .panel-footer a { margin-left: 4px; }
+.panel-footer .rooms-footer-link { display: inline-flex; flex: none; align-self: flex-start; align-items: center; justify-content: center; gap: 6px; min-width: 84px; min-height: 40px; margin: -1px 0 0; padding: 10px 12px; color: #ccb18e; border: 1px solid #845333; border-top: 0; border-radius: 0 0 7px 7px; background: #25211c; line-height: 1.2; text-decoration: none; transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+.panel-footer .rooms-footer-link svg { display: block; width: 13px; height: 9px; flex: none; }
+.rooms-eye-open { transform-box: view-box; transform-origin: 50% 50%; }
+.rooms-eye-closed { opacity: 0; }
+.rooms-footer-link:is(:hover,:focus-visible) .rooms-eye-open { animation: rooms-eye-blink .46s ease-in-out 1; }
+.rooms-footer-link:is(:hover,:focus-visible) .rooms-eye-closed { animation: rooms-eye-lid .46s ease-in-out 1; }
+@keyframes rooms-eye-blink {
+  0%,15%,100% { transform: scaleY(1); opacity: 1; }
+  38%,49% { transform: scaleY(.06); opacity: 0; }
+  78% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes rooms-eye-lid {
+  0%,24%,68%,100% { opacity: 0; }
+  38%,49% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rooms-footer-link:is(:hover,:focus-visible) :is(.rooms-eye-open,.rooms-eye-closed) { animation: none; }
+}
+.panel-footer .rooms-footer-link:hover { color: #ebd9bb; border-color: #a7764b; background: #30281f; }
+.panel-footer .rooms-footer-link:focus-visible { outline: 2px solid #d5b77c; outline-offset: 2px; }
 .overlay {
   position: fixed;
   z-index: 40;
@@ -455,6 +476,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .detail-list p { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 7px 0; border-bottom: 1px solid #58463d; }
 .detail-list p span:first-child { color: #bca99b; }
 @media (max-width: 1250px) {
+  .panel-footer { width: calc(100% - 38px); padding-left: 56px; }
   .profiles-panel { width: calc(100% - 45px); }
   .panel-header { grid-template-columns: minmax(365px, 1.2fr) minmax(300px, 1.55fr) 56px; gap: 12px; padding-right: 24px; }
   .title-button { font-size: clamp(27px, 3vw, 35px); margin-left: 8px; }
@@ -464,6 +486,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .card-cell { width: 100%; }
 }
 @media (max-width: 850px) {
+  .panel-footer { width: calc(100% - 22px); padding-left: 44px; }
   .top-nav { padding: 0 18px; }
   .top-links { gap: 10px; }
   .top-links a, .top-links button { font-size: 14px; }
@@ -479,6 +502,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .panel-tools { grid-column: 2; grid-row: 2; align-items: start; }
   .card-scroll { height: calc(100% - 164px); margin: 0 16px; }
   .search-field { top: 154px; right: 15px; width: min(320px, calc(100% - 30px)); }
+}
+@media (max-width: 767px) {
+  .panel-footer { width: calc(100% - 20px); padding-right: 16px; padding-left: 0; }
+}
+@media (pointer: coarse) {
+  .panel-footer .rooms-footer-link { min-height: 44px; }
+  .panel-footer .footer-copyright { min-height: 44px; }
 }
 @media (max-width: 520px) {
   .top-nav { height: 52px; }
@@ -513,6 +543,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .character-card { width: min(145px, calc(100% - 7px)); height: 305px; }
   .card-name { font-size: 16px; }
   .panel-footer { font-size: 10px; }
+  .panel-footer .rooms-footer-link svg { width: 12px; height: 8px; }
   .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -766,6 +797,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
   background: linear-gradient(145deg, rgba(179, 78, 43, .18), rgba(255, 255, 255, .045));
   transform: translateY(-2px);
 }
+.archive-filter-menu .archive-route-option { color: inherit; text-decoration: none; }
+.archive-filter-menu .archive-route-option:focus-visible { outline: 2px solid #d5b77c; outline-offset: 2px; }
 .archive-option-number { align-self: start; padding-top: 2px; color: #d9845b; font: 600 11px/1 "Segoe UI", sans-serif; }
 .archive-option-copy { min-width: 0; display: grid; gap: 7px; }
 .archive-option-copy strong { color: #f0e9e2; font: 600 15px/1.25 "Segoe UI", "Noto Sans Thai", sans-serif; }
@@ -1008,7 +1041,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
 /* Number Star navigation sits outside the archive frame. */
 .archive-stage {
   width: min(85vw, 1480px);
-  height: calc(100% - 58px);
+  height: calc(100% - 72px);
   min-height: 550px;
   display: grid;
   grid-template-columns: 54px minmax(0, 1fr);
@@ -1136,7 +1169,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
   .card-scroll { height: 100%; margin: 0 13px 16px 16px; }
 }
 @media (max-width: 520px) {
-  .archive-stage { width: calc(100% - 10px); height: calc(100% - 45px); grid-template-columns: 34px minmax(0, 1fr); gap: 0; }
+  .archive-stage { width: calc(100% - 10px); height: calc(100% - 72px); grid-template-columns: 34px minmax(0, 1fr); gap: 0; }
   .profiles-panel { height: 100%; }
   .archive-star-rail { padding-top: 187px; padding-bottom: 22px; }
   .archive-star-rail::before { top: 0; bottom: 40px; }
