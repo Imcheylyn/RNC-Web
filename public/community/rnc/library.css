@@ -121,7 +121,7 @@
 
 
 .library-heading-tools { display:flex; align-items:center; gap:24px; }
-.library-lighting-controls { position:relative; width:180px; height:32px; border:1px solid #c9ac7f1a; border-radius:7px; background:#17171566; }
+.library-lighting-controls { position:relative; width:126px; height:32px; border:1px solid #c9ac7f1a; border-radius:7px; background:#17171566; }
 .library-lighting-controls[hidden] { display:none; }
 .library-lighting-slider { position:absolute; inset:0; z-index:3; appearance:none; -webkit-appearance:none; width:100%; height:100%; margin:0; padding:0; opacity:0; cursor:grab; touch-action:pan-y; -webkit-tap-highlight-color:transparent; }
 .library-lighting-slider:active { cursor:grabbing; }
@@ -130,7 +130,8 @@
 .library-lighting-labels::before { box-sizing:border-box; content:""; position:absolute; inset:0 auto 0 0; width:calc(100% / 3); border:1px solid #d4b38224; border-radius:5px; background:#d3b17924; transform:translateX(100%); transition:transform .22s cubic-bezier(.22,.61,.36,1); }
 .library-lighting-labels:has([data-lighting-mode="day"][aria-pressed="true"])::before { transform:translateX(0); }
 .library-lighting-labels:has([data-lighting-mode="night"][aria-pressed="true"])::before { transform:translateX(200%); }
-.library-lighting-labels button { position:relative; z-index:1; min-width:0; min-height:0; padding:0; border:0; background:transparent; color:#9c948b; font:11px Sarabun,Arial,sans-serif; transition:color .15s; }
+.library-lighting-labels button { position:relative; z-index:1; display:grid; place-items:center; min-width:0; min-height:0; padding:0; border:0; background:transparent; color:#9c948b; transition:color .15s; }
+.library-lighting-labels svg { display:block; width:16px; height:16px; }
 .library-lighting-labels button[aria-pressed="true"] { color:#f1dbc0; }
 .library-lighting-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .library-world::before, .library-world::after { content:none; }

@@ -50,6 +50,7 @@
       if (slider) {
         slider.value = String(sliderModes.indexOf(mode));
         slider.setAttribute("aria-valuetext", modeLabels[mode]);
+        slider.title = modeLabels[mode];
       }
       const description = (mode === "auto" ? "แสงอัตโนมัติตามเวลาไทย · " : "เลือกแสงเอง · ") + phaseLabel;
       if (status.textContent !== description) status.textContent = description;
@@ -66,7 +67,20 @@
       update(); return true;
     }
     for (const button of buttons) on(button, "click", () => setMode(button.dataset.lightingMode));
-    if (slider) on(slider, "input", () => setMode(sliderModes[Number(slider.value)]));
+    if (slider) {
+      on(slider, "input", () => setMode(sliderModes[Number(slider.value)]));
+      // The transparent range retains dragging/touch/keyboard behavior while
+      // its tooltip describes the icon underneath the pointer.
+      on(slider, "pointermove", event => {
+        if (event.pointerType === "touch") return;
+        const rect = slider.getBoundingClientRect();
+        if (!rect.width) return;
+        const index = Math.max(0, Math.min(2, Math.floor((event.clientX - rect.left) / rect.width * 3)));
+        const label = modeLabels[sliderModes[index]];
+        if (slider.title !== label) slider.title = label;
+      });
+      on(slider, "pointerleave", () => { slider.title = modeLabels[sliderModes[Number(slider.value)]]; });
+    }
     on(doc, "visibilitychange", update);
     function destroy() {
       if (disposed) return;
