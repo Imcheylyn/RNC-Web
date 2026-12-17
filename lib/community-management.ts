@@ -1,3 +1,4 @@
+import { revalidateTag, unstable_cache } from "next/cache"
 import { prisma } from "@/lib/db"
 import type { CommunitySession } from "@/lib/community-auth"
 import { audit, CommunityHttpError } from "@/lib/community-staff"
@@ -27,7 +28,15 @@ function checkVersion(current: { updatedAt: Date } | null, expected: unknown) {
   if (current && typeof expected === "string" && current.updatedAt.toISOString() !== expected) throw new CommunityHttpError("ข้อมูลถูกแก้ไขโดย Staff คนอื่นแล้ว กรุณาโหลดใหม่ก่อนบันทึก", 409)
 }
 
-export async function getCommunityContent() {
+// Announcements, settings, roles and frame colours change only when Staff saves
+// them, yet every community page and /api/community/content read all four tables.
+// Share one copy across requests. Staff saves expire it at once (see
+// manageCommunity); the short window only bounds how late a scheduled
+// publishAt/expiresAt takes effect. Dates reach the browser as JSON either way.
+const CONTENT_CACHE_TAG = "community-content"
+const CONTENT_CACHE_SECONDS = 60
+
+async function readCommunityContent() {
   const now = new Date()
   const [settings, announcements, frames, roles] = await Promise.all([
     prisma.communitySettings.findUnique({ where: { id: "main" }, select: { name: true, state: true, opensAt: true, registrationOpen: true, headline: true, description: true, worldUrl: true } }),
@@ -41,6 +50,9 @@ export async function getCommunityContent() {
   ])
   return { settings, announcements, frameStyles: frameStylesWithDefaults(frames), roles }
 }
+
+export const getCommunityContent = unstable_cache(readCommunityContent, ["rnc-community-content-v1"],
+  { revalidate: CONTENT_CACHE_SECONDS, tags: [CONTENT_CACHE_TAG] })
 
 export async function staffDashboard() {
   const [settings, announcements, roles, frames, characters, users, logs] = await Promise.all([
@@ -121,5 +133,8 @@ export async function manageCommunity(actor: CommunitySession, body: Record<stri
     }, { maxWait: 10_000, timeout: 30_000 })
     await Promise.allSettled(media.map(deleteMediaObject))
   } else throw new CommunityHttpError("คำสั่งไม่ถูกต้อง")
+  // Route handlers cannot use updateTag. expire: 0 drops the cached copy now, so
+  // Staff reloading right after saving never sees the previous content.
+  if (action !== "deleteCharacter") revalidateTag(CONTENT_CACHE_TAG, { expire: 0 })
   return { saved: true }
 }
