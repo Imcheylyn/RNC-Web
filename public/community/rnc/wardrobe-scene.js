@@ -138,9 +138,19 @@
     notify("data");
     return applySkin(chosen,false);
   }
+  // The page can ship this character's wardrobe list inside __RNC_BOOTSTRAP__.
+  // It is used once, for the first load only: any later load (retry, reopening
+  // after an error) asks the server so it never replays old data.
+  let embeddedWardrobe = window.__RNC_BOOTSTRAP__?.wardrobe;
+  function takeEmbeddedWardrobe() {
+    const value = embeddedWardrobe;
+    embeddedWardrobe = null;
+    return value && value.characterId === character.id && Array.isArray(value.skins) ? value : null;
+  }
   function loadWardrobe() {
     if (loading) return loading;
-    loading = request().then(async value => {
+    const embedded = takeEmbeddedWardrobe();
+    loading = (embedded ? Promise.resolve(embedded) : request()).then(async value => {
       loadError = "";
       await acceptWardrobe(value);
       return value;

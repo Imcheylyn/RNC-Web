@@ -8,6 +8,7 @@ import { listCommunityGallery } from "@/lib/community-gallery"
 import { prisma } from "@/lib/db"
 import { listCharacterThemeSongs } from "@/lib/community-collection"
 import { listCommunityRooms } from "@/lib/community-rooms"
+import { listCharacterWardrobe } from "@/lib/community-wardrobe"
 import roomAssetRevisions from "@/lib/community-room-assets.json"
 import {
   findCommunityCharacter,
@@ -124,6 +125,7 @@ export async function GET(request: NextRequest) {
     editorData?: unknown
     music?: unknown[]
     roomSnapshot?: Awaited<ReturnType<typeof listCommunityRooms>>
+    wardrobe?: Awaited<ReturnType<typeof listCharacterWardrobe>> & { characterId: string }
     localRoomPreview?: boolean
     roomAssetRevisions?: Record<string, string>
   } = {
@@ -153,11 +155,20 @@ export async function GET(request: NextRequest) {
         : Promise.resolve(undefined)
       const musicTask = filename === "music.html" ? listCharacterThemeSongs(result.session.userId) : Promise.resolve(undefined)
       const roomsTask = filename === "library.html" ? listCommunityRooms() : Promise.resolve(undefined)
-      const [content, characters, editorData, music, roomSnapshot] = await Promise.all([
+      // The profile reads this wardrobe list right after its scripts load. Sending it
+      // with the page, in parallel with the character query, removes that second
+      // authenticated round trip. A failure here must not break the page: the
+      // browser then falls back to requesting the wardrobe itself, as before.
+      const wardrobeTask = filename === "character.html" && storedCharacter && id
+        ? listCharacterWardrobe(id, result.session, staffMode)
+          .then(wardrobe => ({ ...wardrobe, characterId: id }))
+          .catch(error => { console.error("[community/page] wardrobe preload failed", error); return undefined })
+        : Promise.resolve(undefined)
+      const [content, characters, editorData, music, roomSnapshot, wardrobe] = await Promise.all([
         // Rooms have no announcement board, role editor or profile frames.
         // Keep auth and room snapshots, without the four unused content reads.
         filename === "library.html" ? Promise.resolve(null) : getCommunityContent(),
-        charactersTask, editorTask, musicTask, roomsTask,
+        charactersTask, editorTask, musicTask, roomsTask, wardrobeTask,
       ])
       if (filename === "editor.html" && storedCharacter) {
         const character = characters[0]
@@ -169,6 +180,8 @@ export async function GET(request: NextRequest) {
       bootstrap.characters = characters
       if (editorData) bootstrap.editorData = editorData
       if (music) bootstrap.music = music
+      // Only for a character the viewer can open; the page 404s otherwise.
+      if (wardrobe && characters.length) bootstrap.wardrobe = wardrobe
       if (roomSnapshot) {
         bootstrap.roomSnapshot = roomSnapshot
         bootstrap.roomAssetRevisions = roomAssetRevisions

@@ -50,7 +50,7 @@ function fixture(options={}) {
     createElement:tag=>element(tag),createDocumentFragment:()=>element("fragment"),
     body:element("body"),documentElement:{clientWidth:390},addEventListener(){},fonts:{ready:Promise.resolve()},
   };
-  const window={RNCCharacterStore:{getById:()=>character,currentUser:{id:"owner"}},scrollY:0,scrollTo(){},
+  const window={__RNC_BOOTSTRAP__:options.embedded&&{wardrobe:options.embedded(skins)},RNCCharacterStore:{getById:()=>character,currentUser:{id:"owner"}},scrollY:0,scrollTo(){},
     RNCFeatures:{bind(button,name,open){button.addEventListener("click",async()=>{features.push(name);await options.loadFeature?.();await open();});},load(name){features.push(name);return options.loadFeature?.()||Promise.resolve();},showError:assert.fail},
     addEventListener(name,fn){(events[name]??=[]).push(fn);},dispatchEvent(event){for(const fn of events[event.type]||[])fn(event);},
   };
@@ -90,6 +90,26 @@ test("opening the lazy UI reuses loaded data, follows skin changes and keeps edi
   await h.get("editWardrobeSkin").fire("click");
   assert.equal(h.get("wardrobeSkinDialog").open,true);assert.equal(h.get("wardrobeSkinName").value,"Outfit");
   assert.equal(h.get("wardrobeMediumPreview").src,"/outfit-medium.png");
+});
+
+test("a wardrobe list shipped with the page is used without a second request, once",async()=>{
+  const h=fixture({remembered:"outfit",embedded:skins=>({characterId:"hero",canEdit:true,canHaveMedium:true,skins})});
+  await h.core.loadWardrobe();
+  assert.equal(h.fetched.length,0,"first load needs no wardrobe request");
+  assert.equal(h.core.activeSkin().id,"outfit");assert.equal(h.get("sceneChibiImage").src,"/outfit-chibi.png");
+  assert.equal(h.get("sceneMediumButton").hidden,false,"Medium eligibility comes from the embedded list");
+  assert.equal(h.core.getState().canEdit,true);
+  await h.core.loadWardrobe();
+  assert.equal(h.fetched.length,1,"a later load asks the server instead of replaying the page copy");
+});
+
+test("an embedded wardrobe for another character or without skins is ignored",async()=>{
+  for(const embedded of [skins=>({characterId:"someone-else",canEdit:true,skins}),()=>({characterId:"hero",canEdit:true}),()=>({characterId:"hero",skins:"x"})]){
+    const h=fixture({embedded});
+    await h.core.loadWardrobe();
+    assert.equal(h.fetched.length,1,"falls back to the normal request");
+    assert.match(h.fetched[0].url,/\/api\/community\/characters\/hero\/wardrobe$/);
+  }
 });
 
 test("wardrobe and character scene follow Medium eligibility from the server",async()=>{

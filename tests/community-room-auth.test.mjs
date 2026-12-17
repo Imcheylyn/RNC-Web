@@ -24,7 +24,8 @@ function request(route, origin = "http://localhost:3002") {
   const url=origin+route;
   return {url,nextUrl:new URL(url),method:"GET",headers:new Headers()};
 }
-function harness(environment = "test") {
+function harness(environment = "test", options = {}) {
+  const wardrobeCalls=[];
   let user=null,checks=0,snapshots=0,rosters=0,contentReads=0;
   const snapshot={period:1,cacheForMs:30_000,rooms:{}};
   for(const id of ["library","laboratory","infirmary"])snapshot.rooms[id]={
@@ -41,7 +42,8 @@ function harness(environment = "test") {
     "@/lib/community-management":{async getCommunityContent(){contentReads++;return {};}},
     "@/lib/community-gallery":{async listCommunityGallery(){return [];}},"@/lib/db":{prisma:{}},
     "@/lib/community-collection":{async listCharacterThemeSongs(){return [];}},
-    "@/lib/community-characters":{async listCommunityCharacters(){return [];},async findCommunityCharacter(){return null;}},
+    "@/lib/community-characters":{async listCommunityCharacters(){return [];},async findCommunityCharacter(){return options.character?[options.character][0]:null;}},
+    "@/lib/community-wardrobe":{async listCharacterWardrobe(id,actor,staff){wardrobeCalls.push([id,actor.userId,staff]);if(options.wardrobeFails)throw new Error("wardrobe down");return {canEdit:true,canHaveMedium:false,characterName:"Hero",skins:[{id:"default"}]};}},
     "@/lib/community-rooms":roomService,
     "@/lib/community-room-assets.json":{default:{"/community/rnc/library.js":"0123456789abcdef"}},
   }, environment);
@@ -55,7 +57,7 @@ function harness(environment = "test") {
     "@/lib/community-room-policy":{COMMUNITY_ROOMS:{library:{},laboratory:{},infirmary:{}}},
     "@/lib/community-rooms":roomService,
   });
-  return {page,api,snapshot,login(id){user=id;},counts(){return {checks,snapshots,rosters,contentReads};}};
+  return {page,api,snapshot,wardrobeCalls,login(id){user=id;},counts(){return {checks,snapshots,rosters,contentReads};}};
 }
 function bootstrap(html) {
   const match=/window\.__RNC_BOOTSTRAP__ = (.*?);<\/script>/.exec(html);
@@ -163,4 +165,34 @@ test("Rooms fingerprint public script URLs while authenticated HTML remains no-s
   assert.match(html,/src="\/community\/rnc\/library\.js\?roomv=0123456789abcdef"/);
   assert.equal(bootstrap(html).roomAssetRevisions["/community/rnc/library.js"],"0123456789abcdef");
   assert.equal(response.headers.get("cache-control"),"no-store");
+});
+
+test("a character page ships the wardrobe list with its data, queried for the same viewer",async()=>{
+  const h=harness("test",{character:{id:"hero",name:"Hero"}});h.login("member-a");
+  const data=bootstrap(await (await h.page.GET(request("/community/rnc/character?id=hero&rnc_inner=1"))).text());
+  assert.equal(data.characters.length,1);
+  assert.equal(data.wardrobe.characterId,"hero");assert.equal(data.wardrobe.skins[0].id,"default");
+  assert.deepEqual([...h.wardrobeCalls[0]],["hero","member-a",false]);
+});
+
+test("pages that do not show a wardrobe never query it",async()=>{
+  const h=harness("test",{character:{id:"hero",name:"Hero",ownerId:"member-a"}});h.login("member-a");
+  for(const route of ["/community/rnc/profiles?rnc_inner=1","/community/rnc/editor?id=hero&rnc_inner=1","/community/rnc/character?id=oc-local&rnc_inner=1","/community/rnc/character?rnc_inner=1"]){
+    assert.equal(bootstrap(await (await h.page.GET(request(route))).text()).wardrobe,undefined,route);
+  }
+  assert.equal(h.wardrobeCalls.length,0);
+});
+
+test("a failing wardrobe preload leaves the character page working so the browser can retry",async()=>{
+  const h=harness("test",{character:{id:"hero",name:"Hero"},wardrobeFails:true});h.login("member-a");
+  const response=await h.page.GET(request("/community/rnc/character?id=hero&rnc_inner=1"));
+  assert.equal(response.status,200);
+  const data=bootstrap(await response.text());
+  assert.equal(data.characters.length,1);assert.equal(data.wardrobe,undefined);
+});
+
+test("a character the viewer cannot open gets no wardrobe data",async()=>{
+  const h=harness("test");h.login("member-a");
+  const response=await h.page.GET(request("/community/rnc/character?id=hidden&rnc_inner=1"));
+  assert.equal(bootstrap(await response.text()).wardrobe,undefined);
 });
